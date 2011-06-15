@@ -1,0 +1,250 @@
+/*
+ * BuscadorEuropeana.java - hackaton2011
+ * (C) 2011 Digibis S.L.
+ */
+
+
+package com.digibis.europeana4j;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.URLEncoder;
+
+import org.apache.commons.httpclient.DefaultHttpMethodRetryHandler;
+import org.apache.commons.httpclient.Header;
+import org.apache.commons.httpclient.HttpClient;
+import org.apache.commons.httpclient.HttpException;
+import org.apache.commons.httpclient.methods.GetMethod;
+import org.apache.commons.httpclient.methods.PostMethod;
+import org.apache.commons.httpclient.params.HttpMethodParams;
+import org.apache.commons.io.IOUtils;
+import org.apache.commons.io.output.NullOutputStream;
+import org.apache.commons.lang.ObjectUtils;
+import org.apache.commons.lang.StringUtils;
+import org.apache.log4j.Logger;
+
+import com.google.gson.Gson;
+
+/**
+ * @author Administrador
+ */
+public class EuropeanaConnection
+{
+    private Logger log = Logger.getLogger (EuropeanaConnection.class);
+    
+    private static final int REINTENTOS_CONEXION = 3;
+    private static final int TIMEOUT_CONNECTION = 40000;
+    private static final int PETICION_CORRECTA_INICIO = 200;    
+    private static final int PETICION_CORRECTA_FIN = 299;    
+
+    private String apiKey;
+    private String uri = "http://api.europeana.eu/api/opensearch.json";
+    private HttpClient httpClient = null;
+
+    
+    public EuropeanaConnection (String apiKey)
+    {
+        this.apiKey = apiKey;
+    }
+    
+    public EuropeanaConnection()
+    {
+    }
+    
+    public EuropeanaResults search (EuropeanaQuery search, long maxResults)
+            throws HttpException, IOException
+    {
+        int pag = 1;
+        EuropeanaResults res = this.searchPage (search, pag);
+        while ((res.getItemCount() < maxResults) && (res.getItemCount() < res.getTotalResults())) {
+            pag++;
+            try {
+                EuropeanaResults res2 = this.searchPage (search, pag);
+                res.acumular (res2);
+} catch (Exception e) {
+
+}
+        }
+        return res;
+    }
+    
+    public EuropeanaResults searchPage (EuropeanaQuery search, long startPage)
+            throws HttpException, IOException
+    {
+        String cadenaBusq = search.getQueryString();
+        String url = this.uri + "?searchTerms=" + URLEncoder.encode (cadenaBusq, "UTF-8");
+        url += "&startPage=" + startPage;
+        url += "&wskey=" + this.apiKey;
+        
+        //Se realiza la petición para obtener los resultados JSON
+        String jSON = this.getJSONResult (url);
+        
+        //Se escapan las comillas para el jSon resultado, para que JavaScript no falle
+//        String terminosComillasEscapadas = StringUtils.replace (terminos, "\"", "'");
+//        jSON = StringUtils.replace (jSON, "'" + terminos + "'", "'" + terminosComillasEscapadas + "'");
+//        if(StringUtils.isNotBlank (filtroProvider)){
+//            jSON = StringUtils.replace (jSON, "\"" + filtroProvider + "\"", "'" + filtroProvider + "'");
+//        }
+//        if(StringUtils.isNotBlank (filtroDataProvider)){
+//            jSON = StringUtils.replace (jSON, "\"" + filtroDataProvider + "\"", "'" + filtroDataProvider + "'");
+//        }
+
+        // TODO Hay que filtrar las comillas, por un error en Europeana
+        
+        //Se colapsa para evitar errores de salto de lúnea que vienen desde la respuesta de Europeana 
+        jSON = StringUtils.remove (jSON, "\r\n");
+        jSON = StringUtils.remove (jSON, "\r");
+        jSON = StringUtils.remove (jSON, "\n");
+        
+        // Se eliminan namespaces
+        jSON = StringUtils.replace (jSON, "europeana:", "");
+        jSON = StringUtils.replace (jSON, "enrichment:", "");
+
+        // Se carga el objeto resultado
+        Gson gson = new Gson();
+        EuropeanaResults res = (EuropeanaResults) gson.fromJson (jSON, EuropeanaResults.class);
+        
+        return res;
+    }
+    
+    /**
+     * Realiza una búsqueda en Europeana con los términos y clave pasados
+     * @param terminos
+     * @param claveEuropeana
+     * @return
+     * @throws HttpException
+     * @throws IOException
+     */
+    private String getJSONResult (String url)
+            throws HttpException, IOException
+    {
+        String retorno = null;
+        
+        log.info ("Llamada a Europeana: " + url);
+
+        //Se configuran los parámetros http, reintentos, timeout, etc..
+        HttpClient client = this.getHttpClient (REINTENTOS_CONEXION, TIMEOUT_CONNECTION);
+        
+        PostMethod consulta = new PostMethod(url);
+        client.executeMethod (consulta);
+
+        //Y por último, sólo se dejará importar la imagen si efectivamente la petición
+        //ha devuelto un 2xx de correcto
+        if(consulta.getStatusCode ()>= PETICION_CORRECTA_INICIO && consulta.getStatusCode ()<=PETICION_CORRECTA_FIN){
+            retorno = consulta.getResponseBodyAsString ();
+        }
+        consulta.releaseConnection();
+            
+        return retorno;
+    }
+
+    
+    public boolean writeURLContent (String url, OutputStream out)
+        throws HttpException, IOException
+    {
+        return writeURLContent (url, out, null);
+    }
+    
+    public boolean writeURLContent (String url, OutputStream out, String tipoMime)
+            throws HttpException, IOException
+    {
+        HttpClient client = this.getHttpClient (REINTENTOS_CONEXION, TIMEOUT_CONNECTION);
+        GetMethod consulta = new GetMethod (url);
+        client.executeMethod (consulta);
+        
+        Header tipoMimeHead = consulta.getResponseHeader ("Content-Type");
+        String tipoMimeResp = "";
+        if (tipoMimeHead != null)  tipoMimeResp = tipoMimeHead.getValue();
+        
+        if (consulta.getStatusCode ()>= PETICION_CORRECTA_INICIO && consulta.getStatusCode ()<=PETICION_CORRECTA_FIN
+                && ((tipoMime == null) || StringUtils.contains (tipoMimeResp, tipoMime))) {
+            InputStream in = consulta.getResponseBodyAsStream();
+            IOUtils.copy (in, out);
+            consulta.releaseConnection();
+            return true;
+        } else {
+            return false;
+        }
+    }
+    
+    private boolean silentWriteURLContent (String url, OutputStream out, String mimeType)
+    {
+        try {
+            return this.writeURLContent (url, out, mimeType);
+            
+        } catch (Exception e) {
+            return false;
+        }
+    }
+    
+    public boolean writeItemThumbnail (EuropeanaItem item, OutputStream out, boolean useTypeThumb)
+            throws HttpException, IOException
+    {
+        String mime = "image";
+        boolean bOk = this.silentWriteURLContent (item.getThumbnailURL(), out, mime);
+        if (!bOk)  bOk = this.silentWriteURLContent (item.getOriginalThumbnailURL(), out, mime);
+        if (!bOk && useTypeThumb)
+            return this.writeURLContent (item.getOriginalThumbnailURL(), out, mime);
+        else
+            return bOk;
+    }
+    
+    public String getItemThumbnailURL (EuropeanaItem item, boolean useTypeThumb)
+    {
+        String mime = "image";
+        NullOutputStream out = new NullOutputStream();
+        
+        boolean bOk = this.silentWriteURLContent (item.getThumbnailURL(), out, mime);
+        if (bOk)  return item.getThumbnailURL();
+        
+        bOk = this.silentWriteURLContent (item.getOriginalThumbnailURL(), out, mime);
+        if (bOk)  return item.getOriginalThumbnailURL();
+
+        return (useTypeThumb? item.getThumbnailOrTypeURL() : null);
+    }
+
+    /**
+     * Configura los parámetros de la conexión HTTP
+     * @param client
+     * @param reintentosConexion
+     * @param timeoutConexion
+     * @return
+     */
+    private HttpClient getHttpClient (int reintentosConexion, int timeoutConexion)
+    {
+        if (this.httpClient == null) {
+            HttpClient client = new HttpClient();
+            
+            //Se configura el número de reintentos
+            client.getParams().setParameter(HttpMethodParams.RETRY_HANDLER, 
+                    new DefaultHttpMethodRetryHandler(reintentosConexion, false));
+            
+            //Se comprueban las propiedades proxy del sistema. Si están rellenas, se rellena
+            String proxyHost = System.getProperty ("http.proxyHost");
+            if(StringUtils.isNotBlank (proxyHost)){
+                String proxyPortSrt = ObjectUtils.toString (System.getProperty ("http.proxyPort"),"8080");
+                int proxyPort = Integer.parseInt (proxyPortSrt);
+                
+                client.getHostConfiguration().setProxy (proxyHost, proxyPort);                        
+            }
+    
+            //Se configura el timeout de la conexion. Primero se intenta asignar los parámetros
+            //pasados. Si están vacíos, se pone el parámetro por defecto
+            String connectTimeOut = System.getProperty ("sun.net.client.defaultConnectTimeout");
+            if(StringUtils.isNotBlank (connectTimeOut)){
+                client.getParams().setIntParameter ("sun.net.client.defaultConnectTimeout",Integer.parseInt (connectTimeOut));
+            }
+            String readTimeOut = System.getProperty ("sun.net.client.defaultReadTimeout");
+            if(StringUtils.isNotBlank (readTimeOut)){
+                client.getParams().setIntParameter ("sun.net.client.defaultReadTimeout",Integer.parseInt (readTimeOut));
+            }
+            if(StringUtils.isBlank (connectTimeOut) && StringUtils.isBlank (readTimeOut)){
+                client.getParams().setIntParameter (HttpMethodParams.SO_TIMEOUT,timeoutConexion);            
+            }
+            
+            this.httpClient = client;
+        }
+        return this.httpClient;
+    }
+}

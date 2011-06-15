@@ -1,0 +1,87 @@
+/*
+ * ThumbnailsAccessor.java - hackaton2011
+ * (C) 2011 Digibis S.L.
+ */
+
+package com.digibis.europeana4j;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.apache.commons.lang.StringUtils;
+import org.apache.log4j.Logger;
+
+
+/**
+ * @author Administrador
+ */
+public class ThumbnailsAccessor
+{
+    private final static Logger log = Logger.getLogger (ThumbnailsAccessor.class);
+    
+    private EuropeanaConnection europeana = new EuropeanaConnection();
+    
+    
+    public ThumbnailsAccessor ()
+    {
+    }
+
+    public ThumbnailsAccessor (EuropeanaConnection europeana)
+    {
+        this.europeana = europeana;
+    }
+
+    
+    public List copyThumbnails (EuropeanaQuery search, File dir, int maxResults)
+            throws IOException
+    {
+        EuropeanaResults res = europeana.search (search, maxResults);
+        
+        List items = res.getAllItems();
+        List itemsOk = new ArrayList (items.size());
+        for (int i=0; i < items.size(); i++) {
+            EuropeanaItem item = (EuropeanaItem) items.get(i);
+            String id = item.getObjectIdentifier();
+            if (!StringUtils.isEmpty (id)) {
+                String nombreFich = id + ".jpg";
+                File fich = new File (dir, nombreFich);
+                FileOutputStream out = new FileOutputStream (fich);
+                try {
+                    if (i % 10 == 0)  log.info ("Copying thumbnail: " + (i + 1) + " / " + items.size());
+                    europeana.writeItemThumbnail (item, out, false);
+                    
+                } finally {
+                    out.close();
+                }
+                
+                fich = new File (dir, nombreFich);
+                if (fich.length () < 100) {
+                    fich.delete();
+                } else if (fich.exists()) {
+                    itemsOk.add (item);
+                }
+            }
+        }
+        
+        log.info ("Copying finished OK, thumbnails generated: " + itemsOk.size());
+        return itemsOk;
+    }
+    
+    public List fillThumbnailURLs (List items, boolean onlyValid)
+    {
+        List res = items;
+        if (onlyValid)  res = new ArrayList (items.size());
+        
+        for (int i=0; i<items.size(); i++) {
+            EuropeanaItem item = (EuropeanaItem) items.get(i);
+            String url = this.europeana.getItemThumbnailURL (item, false);
+            item.setSavedBestThumbnail (url);
+            if (onlyValid && item.hasBestThumbnailSaved())  res.add (item);
+        }
+        return res;
+    }
+    
+}
