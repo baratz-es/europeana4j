@@ -20,7 +20,6 @@ import org.apache.commons.httpclient.HttpException;
 import org.apache.commons.httpclient.methods.GetMethod;
 import org.apache.commons.httpclient.methods.PostMethod;
 import org.apache.commons.httpclient.params.HttpMethodParams;
-import org.apache.commons.lang.ObjectUtils;
 import org.apache.commons.lang.StringUtils;
 
 import com.google.gson.Gson;
@@ -110,8 +109,8 @@ public class EuropeanaConnection
         jSON = buf.toString();
         
         // Namespaces are removed
-        jSON = StringUtils.replace (jSON, "europeana:", "");
-        jSON = StringUtils.replace (jSON, "enrichment:", "");
+        jSON = jSON.replace ("europeana:", "");
+        jSON = jSON.replace ("enrichment:", "");
 
         // Load results object from JSON
         Gson gson = new Gson();
@@ -170,7 +169,7 @@ public class EuropeanaConnection
         if (tipoMimeHead != null)  tipoMimeResp = tipoMimeHead.getValue();
         
         if (consulta.getStatusCode ()>= PETICION_CORRECTA_INICIO && consulta.getStatusCode ()<=PETICION_CORRECTA_FIN
-                && ((tipoMime == null) || StringUtils.contains (tipoMimeResp, tipoMime))) {
+                && ((tipoMime == null) || ((tipoMimeResp != null) && tipoMimeResp.contains (tipoMime)))) {
             InputStream in = consulta.getResponseBodyAsStream();
             
             // Copy input stream to output stream
@@ -248,7 +247,8 @@ public class EuropeanaConnection
             //Se comprueban las propiedades proxy del sistema. Si están rellenas, se rellena
             String proxyHost = System.getProperty ("http.proxyHost");
             if(StringUtils.isNotBlank (proxyHost)){
-                String proxyPortSrt = ObjectUtils.toString (System.getProperty ("http.proxyPort"),"8080");
+                String proxyPortSrt = System.getProperty ("http.proxyPort");
+                if (proxyPortSrt == null)  proxyPortSrt = "8080";
                 int proxyPort = Integer.parseInt (proxyPortSrt);
                 
                 client.getHostConfiguration().setProxy (proxyHost, proxyPort);                        

@@ -12,8 +12,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
 
-import org.apache.commons.lang.StringUtils;
-
 
 /**
  * A ThumbnailsAccesor is a tool that makes easier the handling of
@@ -48,7 +46,7 @@ public class ThumbnailsAccessor
         for (int i=0; i < items.size(); i++) {
             EuropeanaItem item = (EuropeanaItem) items.get(i);
             String id = item.getObjectIdentifier();
-            if (!StringUtils.isEmpty (id)) {
+            if ((id != null) && (id.length() > 0)) {
                 String nombreFich = id + ".jpg";
                 File fich = new File (dir, nombreFich);
                 FileOutputStream out = new FileOutputStream (fich);

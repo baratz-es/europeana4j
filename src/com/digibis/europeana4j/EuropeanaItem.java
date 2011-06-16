@@ -13,8 +13,6 @@ import java.lang.reflect.Type;
 import java.net.URLEncoder;
 import java.util.List;
 
-import org.apache.commons.lang.StringUtils;
-
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import com.google.gson.stream.JsonWriter;
@@ -383,8 +381,15 @@ public class EuropeanaItem
     public String getCreator()
     {
         if (this.description == null)  return null;
-        if (StringUtils.countMatches (this.description, ";") < 2)  return null;
-        return StringUtils.substringBeforeLast (StringUtils.substringBeforeLast (this.description, ";"), ";");
+        
+        int iUno = this.description.lastIndexOf (';');
+        if (iUno < 0)  return null;
+        String quitar2Derechos = this.description.substring (0, iUno);
+        int iDos = quitar2Derechos.lastIndexOf (';');
+        if (iDos < 0)  return null;
+        quitar2Derechos = quitar2Derechos.substring (0, iDos);
+        
+        return quitar2Derechos;
     }
     
     public String getThumbnailURL()
@@ -414,15 +419,22 @@ public class EuropeanaItem
     
     public String getObjectIdentifier()
     {
-        String part0 = StringUtils.substringBefore (this.link, ".srw");
-        String id = StringUtils.substringAfterLast (part0, "/");
-        return id;
+        String part0 = this.getObjectURL();
+        if (part0 == null)  return null;
+        int iPart = this.link.lastIndexOf ("/");
+        if (iPart < 0)
+            return null;
+        else
+            return this.link.substring (iPart + 1);
     }
 
     public String getObjectURL()
     {
-        String part0 = StringUtils.substringBefore (this.link, ".srw");
-        return part0;
+        int iPart = this.link.indexOf (".srw");
+        if (iPart < 0)
+            return null;
+        else
+            return this.link.substring (0, iPart);
     }
 
     /**
@@ -443,7 +455,7 @@ public class EuropeanaItem
     
     public boolean hasBestThumbnailSaved()
     {
-        return !StringUtils.isBlank (this.savedBestThumbnail);
+        return ((this.savedBestThumbnail != null) && (this.savedBestThumbnail.length() > 0));
     }
     
     public String toJSON()
