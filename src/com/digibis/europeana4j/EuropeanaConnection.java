@@ -20,7 +20,6 @@ import org.apache.commons.httpclient.HttpException;
 import org.apache.commons.httpclient.methods.GetMethod;
 import org.apache.commons.httpclient.methods.PostMethod;
 import org.apache.commons.httpclient.params.HttpMethodParams;
-import org.apache.commons.lang.StringUtils;
 
 import com.google.gson.Gson;
 
@@ -246,7 +245,7 @@ public class EuropeanaConnection
             
             //Se comprueban las propiedades proxy del sistema. Si están rellenas, se rellena
             String proxyHost = System.getProperty ("http.proxyHost");
-            if(StringUtils.isNotBlank (proxyHost)){
+            if ((proxyHost != null) && (proxyHost.length() > 0)){
                 String proxyPortSrt = System.getProperty ("http.proxyPort");
                 if (proxyPortSrt == null)  proxyPortSrt = "8080";
                 int proxyPort = Integer.parseInt (proxyPortSrt);
@@ -256,15 +255,18 @@ public class EuropeanaConnection
     
             //Se configura el timeout de la conexion. Primero se intenta asignar los parámetros
             //pasados. Si están vacíos, se pone el parámetro por defecto
+            boolean bTimeout = false;
             String connectTimeOut = System.getProperty ("sun.net.client.defaultConnectTimeout");
-            if(StringUtils.isNotBlank (connectTimeOut)){
+            if ((connectTimeOut != null) && (connectTimeOut.length() > 0)){
                 client.getParams().setIntParameter ("sun.net.client.defaultConnectTimeout",Integer.parseInt (connectTimeOut));
+                bTimeout = true;
             }
             String readTimeOut = System.getProperty ("sun.net.client.defaultReadTimeout");
-            if(StringUtils.isNotBlank (readTimeOut)){
+            if ((readTimeOut != null) && (readTimeOut.length() > 0)){
                 client.getParams().setIntParameter ("sun.net.client.defaultReadTimeout",Integer.parseInt (readTimeOut));
+                bTimeout = true;
             }
-            if(StringUtils.isBlank (connectTimeOut) && StringUtils.isBlank (readTimeOut)){
+            if (!bTimeout){
                 client.getParams().setIntParameter (HttpMethodParams.SO_TIMEOUT,timeoutConexion);            
             }
             
