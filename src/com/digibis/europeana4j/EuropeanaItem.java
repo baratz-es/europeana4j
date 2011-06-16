@@ -457,6 +457,16 @@ public class EuropeanaItem
     {
         return ((this.savedBestThumbnail != null) && (this.savedBestThumbnail.length() > 0));
     }
+
+
+    public String getBestThumbnail()
+    {
+        if (this.hasBestThumbnailSaved())
+            return this.savedBestThumbnail;
+        else
+            return this.getThumbnailOrTypeURL();
+    }
+
     
     public String toJSON()
     {
