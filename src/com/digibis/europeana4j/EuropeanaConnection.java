@@ -131,7 +131,7 @@ public class EuropeanaConnection
     {
         String retorno = null;
         
-        log.info ("Call to Europeana API: " + url);
+        log.fine ("Call to Europeana API: " + url);
 
         //Se configuran los parámetros http, reintentos, timeout, etc..
         HttpClient client = this.getHttpClient (REINTENTOS_CONEXION, TIMEOUT_CONNECTION);
