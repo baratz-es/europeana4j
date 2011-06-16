@@ -21,7 +21,7 @@ import com.google.gson.stream.JsonWriter;
 /**
  * A EuropeanaItem is the metadata of a work record provided by Europeana.
  * 
- * @author Andrés Viedma Peláez
+ * @author Andrï¿½s Viedma Pelï¿½ez
  */
 public class EuropeanaItem
 {
@@ -405,7 +405,7 @@ public class EuropeanaItem
     public String getThumbnailOrTypeURL()
     {
         try {
-            return "http://europeanastatic.eu/api/image?uri=" + URLEncoder.encode (this.enclosure, "UTF-8");
+            return "http://europeanastatic.eu/api/image?uri=" + URLEncoder.encode (this.enclosure, "UTF-8") + "&type=" + this.getType();
             
         } catch (UnsupportedEncodingException e) {
             throw new RuntimeException (e);
