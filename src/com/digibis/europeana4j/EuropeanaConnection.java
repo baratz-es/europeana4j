@@ -20,8 +20,6 @@ import org.apache.commons.httpclient.HttpException;
 import org.apache.commons.httpclient.methods.GetMethod;
 import org.apache.commons.httpclient.methods.PostMethod;
 import org.apache.commons.httpclient.params.HttpMethodParams;
-import org.apache.commons.io.IOUtils;
-import org.apache.commons.io.output.NullOutputStream;
 import org.apache.commons.lang.ObjectUtils;
 import org.apache.commons.lang.StringUtils;
 
@@ -174,7 +172,14 @@ public class EuropeanaConnection
         if (consulta.getStatusCode ()>= PETICION_CORRECTA_INICIO && consulta.getStatusCode ()<=PETICION_CORRECTA_FIN
                 && ((tipoMime == null) || StringUtils.contains (tipoMimeResp, tipoMime))) {
             InputStream in = consulta.getResponseBodyAsStream();
-            IOUtils.copy (in, out);
+            
+            // Copy input stream to output stream
+            byte[] b = new byte[200];
+            int read;
+            while ((read = in.read(b)) != -1) {
+                out.write(b, 0, read);
+            }
+            
             consulta.releaseConnection();
             return true;
         } else {
@@ -207,7 +212,13 @@ public class EuropeanaConnection
     public String getItemThumbnailURL (EuropeanaItem item, boolean useTypeThumb)
     {
         String mime = "image";
-        NullOutputStream out = new NullOutputStream();
+        OutputStream out = new OutputStream() {
+            @Override
+            public void write (int b)
+                    throws IOException
+            {
+            }
+        };
         
         boolean bOk = this.silentWriteURLContent (item.getThumbnailURL(), out, mime);
         if (bOk)  return item.getThumbnailURL();
