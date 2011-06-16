@@ -174,7 +174,7 @@ public class EuropeanaConnection
             InputStream in = consulta.getResponseBodyAsStream();
             
             // Copy input stream to output stream
-            byte[] b = new byte[200];
+            byte[] b = new byte [4 * 1024];
             int read;
             while ((read = in.read(b)) != -1) {
                 out.write(b, 0, read);
