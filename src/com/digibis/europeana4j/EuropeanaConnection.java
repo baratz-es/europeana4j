@@ -1,14 +1,16 @@
 /*
- * BuscadorEuropeana.java - hackaton2011
+ * EuropeanaConnection.java - europeana4j
  * (C) 2011 Digibis S.L.
  */
 
 
 package com.digibis.europeana4j;
 
+import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.io.StringReader;
 import java.net.URLEncoder;
 
 import org.apache.commons.httpclient.DefaultHttpMethodRetryHandler;
@@ -27,7 +29,10 @@ import org.apache.log4j.Logger;
 import com.google.gson.Gson;
 
 /**
- * @author Administrador
+ * The EuropeanaConnection class is the main access point to the Europeana API,
+ * allowing to make querys and obtain the results in different formats. 
+ * 
+ * @author Andrés Viedma Peláez
  */
 public class EuropeanaConnection
 {
@@ -39,7 +44,7 @@ public class EuropeanaConnection
     private static final int PETICION_CORRECTA_FIN = 299;    
 
     private String apiKey;
-    private String uri = "http://api.europeana.eu/api/opensearch.json";
+    private String europeanaUri = "http://api.europeana.eu/api/opensearch.json";
     private HttpClient httpClient = null;
 
     
@@ -59,12 +64,8 @@ public class EuropeanaConnection
         EuropeanaResults res = this.searchPage (search, pag);
         while ((res.getItemCount() < maxResults) && (res.getItemCount() < res.getTotalResults())) {
             pag++;
-            try {
-                EuropeanaResults res2 = this.searchPage (search, pag);
-                res.acumular (res2);
-} catch (Exception e) {
-
-}
+            EuropeanaResults res2 = this.searchPage (search, pag);
+            res.acumular (res2);
         }
         return res;
     }
@@ -73,35 +74,48 @@ public class EuropeanaConnection
             throws HttpException, IOException
     {
         String cadenaBusq = search.getQueryString();
-        String url = this.uri + "?searchTerms=" + URLEncoder.encode (cadenaBusq, "UTF-8");
+        String url = this.europeanaUri + "?searchTerms=" + URLEncoder.encode (cadenaBusq, "UTF-8");
         url += "&startPage=" + startPage;
         url += "&wskey=" + this.apiKey;
         
-        //Se realiza la petición para obtener los resultados JSON
+        // Execute Europeana API request
         String jSON = this.getJSONResult (url);
         
-        //Se escapan las comillas para el jSon resultado, para que JavaScript no falle
-//        String terminosComillasEscapadas = StringUtils.replace (terminos, "\"", "'");
-//        jSON = StringUtils.replace (jSON, "'" + terminos + "'", "'" + terminosComillasEscapadas + "'");
-//        if(StringUtils.isNotBlank (filtroProvider)){
-//            jSON = StringUtils.replace (jSON, "\"" + filtroProvider + "\"", "'" + filtroProvider + "'");
-//        }
-//        if(StringUtils.isNotBlank (filtroDataProvider)){
-//            jSON = StringUtils.replace (jSON, "\"" + filtroDataProvider + "\"", "'" + filtroDataProvider + "'");
-//        }
-
-        // TODO Hay que filtrar las comillas, por un error en Europeana
+        // Workaround to Bug in Europeana JSON response: quotes not escaped
+        StringBuffer buf = new StringBuffer();
+        BufferedReader inJson = new BufferedReader (new StringReader (jSON));
+        String jsonLine = inJson.readLine();
+        while (jsonLine != null) {
+            int iSep = jsonLine.indexOf ("\": \"");
+            if (iSep < 0) {
+                buf.append (jsonLine);
+            } else {
+                boolean end = false;
+                while ((!jsonLine.endsWith ("\"") && !jsonLine.endsWith ("\","))
+                            || jsonLine.endsWith ("\": \"")) {
+                    String nextLine = inJson.readLine();
+                    end = (nextLine == null);
+                    if (!end)  jsonLine += nextLine;
+                }
+                
+                buf.append (jsonLine.substring (0, iSep));
+                buf.append ("\": \"");
+                int iLastQuote = jsonLine.lastIndexOf ("\"");
+                String fieldValue = jsonLine.substring (iSep + 4, iLastQuote);
+                fieldValue = fieldValue.replace ("\"", "\\\"");
+                buf.append (fieldValue);
+                buf.append (jsonLine.substring (iLastQuote));
+            }
+            
+            jsonLine = inJson.readLine();
+        }
+        jSON = buf.toString();
         
-        //Se colapsa para evitar errores de salto de lúnea que vienen desde la respuesta de Europeana 
-        jSON = StringUtils.remove (jSON, "\r\n");
-        jSON = StringUtils.remove (jSON, "\r");
-        jSON = StringUtils.remove (jSON, "\n");
-        
-        // Se eliminan namespaces
+        // Namespaces are removed
         jSON = StringUtils.replace (jSON, "europeana:", "");
         jSON = StringUtils.replace (jSON, "enrichment:", "");
 
-        // Se carga el objeto resultado
+        // Load results object from JSON
         Gson gson = new Gson();
         EuropeanaResults res = (EuropeanaResults) gson.fromJson (jSON, EuropeanaResults.class);
         
@@ -121,7 +135,7 @@ public class EuropeanaConnection
     {
         String retorno = null;
         
-        log.info ("Llamada a Europeana: " + url);
+        log.info ("Call to Europeana API: " + url);
 
         //Se configuran los parámetros http, reintentos, timeout, etc..
         HttpClient client = this.getHttpClient (REINTENTOS_CONEXION, TIMEOUT_CONNECTION);
@@ -247,4 +261,15 @@ public class EuropeanaConnection
         }
         return this.httpClient;
     }
+
+    public String getEuropeanaUri ()
+    {
+        return europeanaUri;
+    }
+
+    public void setEuropeanaUri (String europeanaUri)
+    {
+        this.europeanaUri = europeanaUri;
+    }
+    
 }
