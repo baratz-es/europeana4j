@@ -1,21 +1,24 @@
 /*
- * BusquedaEuropeana.java - hackaton2011
+ * EuropeanaQuery.java - europeana4j
  * (C) 2011 Digibis S.L.
  */
 
-
 package com.digibis.europeana4j;
 
+
 /**
- * @author Administrador
+ * The EuropeanaQuery is an encapsulated query to a EuropeanaConnection
+ * object.
+ * 
+ * @author Andrés Viedma Peláez
  */
 public class EuropeanaQuery
 {
     private String wholeSubQuery;
     
     private String generalTerms;
-//    private String provider;
-//    private String dataProvider;
+    private String provider;
+    private String dataProvider;
     private String notProvider;
     private String notDataProvider;
     private String creator;
@@ -65,37 +68,37 @@ public class EuropeanaQuery
         this.generalTerms = terminosTodosCampos;
     }
 
-//    /**
-//     * @return Devuelve el valor de provider.
-//     */
-//    public String getProvider ()
-//    {
-//        return provider;
-//    }
-//
-//    /**
-//     * @param provider Nuevo valor para provider.
-//     */
-//    public void setProvider (String provider)
-//    {
-//        this.provider = provider;
-//    }
-//
-//    /**
-//     * @return Devuelve el valor de dataProvider.
-//     */
-//    public String getDataProvider ()
-//    {
-//        return dataProvider;
-//    }
-//
-//    /**
-//     * @param dataProvider Nuevo valor para dataProvider.
-//     */
-//    public void setDataProvider (String dataProvider)
-//    {
-//        this.dataProvider = dataProvider;
-//    }
+    /**
+     * @return Devuelve el valor de provider.
+     */
+    public String getProvider ()
+    {
+        return provider;
+    }
+
+    /**
+     * @param provider Nuevo valor para provider.
+     */
+    public void setProvider (String provider)
+    {
+        this.provider = provider;
+    }
+
+    /**
+     * @return Devuelve el valor de dataProvider.
+     */
+    public String getDataProvider ()
+    {
+        return dataProvider;
+    }
+
+    /**
+     * @param dataProvider Nuevo valor para dataProvider.
+     */
+    public void setDataProvider (String dataProvider)
+    {
+        this.dataProvider = dataProvider;
+    }
 
     /**
      * @return Devuelve el valor de creator.
@@ -189,10 +192,10 @@ public class EuropeanaQuery
         this.addBusquedaCampo (buf, "date", this.date);
         this.addBusquedaCampo (buf, "subject", this.subject);
         this.addBusquedaCampo (buf, "TYPE", this.type);
-//      this.addBusquedaCampo (buf, "data_provider", this.dataProvider, false, true);
-//      this.addBusquedaCampo (buf, "provider", this.provider, false, true);
-      this.addBusquedaCampo (buf, "DATA_PROVIDER", this.notDataProvider, true, true);
-      this.addBusquedaCampo (buf, "PROVIDER", this.notProvider, true, true);
+        this.addBusquedaCampo (buf, "DATA_PROVIDER", this.dataProvider, false, true);
+        this.addBusquedaCampo (buf, "PROVIDER", this.provider, false, true);
+        this.addBusquedaCampo (buf, "DATA_PROVIDER", this.notDataProvider, true, true);
+        this.addBusquedaCampo (buf, "PROVIDER", this.notProvider, true, true);
         
         return buf.toString();
     }

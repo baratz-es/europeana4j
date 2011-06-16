@@ -3,7 +3,6 @@
  * (C) 2011 Digibis S.L.
  */
 
-
 package com.digibis.europeana4j;
 
 import java.io.BufferedReader;
@@ -27,6 +26,7 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.log4j.Logger;
 
 import com.google.gson.Gson;
+
 
 /**
  * The EuropeanaConnection class is the main access point to the Europeana API,
