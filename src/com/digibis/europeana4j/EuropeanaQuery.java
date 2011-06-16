@@ -10,7 +10,7 @@ package com.digibis.europeana4j;
  * The EuropeanaQuery is an encapsulated query to a EuropeanaConnection
  * object.
  * 
- * @author Andrés Viedma Peláez
+ * @author Andrï¿½s Viedma Pelï¿½ez
  */
 public class EuropeanaQuery
 {
@@ -26,6 +26,8 @@ public class EuropeanaQuery
     private String date;
     private String subject;
     private String type;
+    private String country;
+    private String language;
     
     public EuropeanaQuery ()
     {
@@ -171,8 +173,24 @@ public class EuropeanaQuery
     {
         this.type = type;
     }
+    
+    public String getCountry() {
+		return country;
+	}
 
-    /**
+	public void setCountry(String country) {
+		this.country = country;
+	}
+
+	public String getLanguage() {
+		return language;
+	}
+
+	public void setLanguage(String language) {
+		this.language = language;
+	}
+
+	/**
      * @param subject Nuevo valor para subject.
      */
     public void setSubject (String subject)
@@ -196,6 +214,8 @@ public class EuropeanaQuery
         this.addBusquedaCampo (buf, "PROVIDER", this.provider, false, true);
         this.addBusquedaCampo (buf, "DATA_PROVIDER", this.notDataProvider, true, true);
         this.addBusquedaCampo (buf, "PROVIDER", this.notProvider, true, true);
+        this.addBusquedaCampo (buf, "COUNTRY", this.country, false, true);
+        this.addBusquedaCampo (buf, "LANGUAGE", this.language, false, true);
         
         return buf.toString();
     }
