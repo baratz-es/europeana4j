@@ -10,9 +10,9 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Logger;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
 
 
 /**
@@ -23,7 +23,7 @@ import org.apache.log4j.Logger;
  */
 public class ThumbnailsAccessor
 {
-    private final static Logger log = Logger.getLogger (ThumbnailsAccessor.class);
+    private final static Logger log = Logger.getLogger (ThumbnailsAccessor.class.getName());
     
     private EuropeanaConnection europeana = new EuropeanaConnection();
     

@@ -11,6 +11,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.StringReader;
 import java.net.URLEncoder;
+import java.util.logging.Logger;
 
 import org.apache.commons.httpclient.DefaultHttpMethodRetryHandler;
 import org.apache.commons.httpclient.Header;
@@ -23,7 +24,6 @@ import org.apache.commons.io.IOUtils;
 import org.apache.commons.io.output.NullOutputStream;
 import org.apache.commons.lang.ObjectUtils;
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
 
 import com.google.gson.Gson;
 
@@ -36,7 +36,7 @@ import com.google.gson.Gson;
  */
 public class EuropeanaConnection
 {
-    private Logger log = Logger.getLogger (EuropeanaConnection.class);
+    private Logger log = Logger.getLogger (EuropeanaConnection.class.getName());
     
     private static final int REINTENTOS_CONEXION = 3;
     private static final int TIMEOUT_CONNECTION = 40000;
