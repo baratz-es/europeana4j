@@ -6,13 +6,9 @@
 
 package com.digibis.europeana4j.test;
 
-import java.io.File;
-import java.util.List;
-
 import com.digibis.europeana4j.EuropeanaConnection;
 import com.digibis.europeana4j.EuropeanaQuery;
 import com.digibis.europeana4j.EuropeanaResults;
-import com.digibis.europeana4j.ThumbnailsAccessor;
 import com.google.gson.Gson;
 
 
