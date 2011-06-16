@@ -8,6 +8,7 @@ package com.digibis.europeana4j;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
@@ -23,6 +24,7 @@ public class ThumbnailsAccessor
 {
     private final static Logger log = Logger.getLogger (ThumbnailsAccessor.class.getName());
     
+    private HttpConnector http = new HttpConnector();
     private EuropeanaConnection europeana = new EuropeanaConnection();
     
     
@@ -33,6 +35,32 @@ public class ThumbnailsAccessor
     public ThumbnailsAccessor (EuropeanaConnection europeana)
     {
         this.europeana = europeana;
+    }
+
+    
+    public boolean writeItemThumbnail (EuropeanaItem item, OutputStream out, boolean useTypeThumb)
+            throws IOException
+    {
+        String mime = "image";
+        boolean bOk = this.http.silentWriteURLContent (item.getThumbnailURL(), out, mime);
+        if (!bOk)  bOk = this.http.silentWriteURLContent (item.getOriginalThumbnailURL(), out, mime);
+        if (!bOk && useTypeThumb)
+            return this.http.writeURLContent (item.getThumbnailOrTypeURL(), out, mime);
+        else
+            return bOk;
+    }
+
+    
+    public String getItemThumbnailURL (EuropeanaItem item, boolean useTypeThumb)
+    {
+        String mime = "image";
+        boolean bOk = this.http.checkURLContent (item.getThumbnailURL(), mime);
+        if (bOk)  return item.getThumbnailURL();
+        
+        bOk = this.http.checkURLContent (item.getOriginalThumbnailURL(), mime);
+        if (bOk)  return item.getOriginalThumbnailURL();
+        
+        return (useTypeThumb? item.getThumbnailOrTypeURL() : null);
     }
 
     
@@ -52,7 +80,7 @@ public class ThumbnailsAccessor
                 FileOutputStream out = new FileOutputStream (fich);
                 try {
                     if (i % 10 == 0)  log.info ("Copying thumbnail: " + (i + 1) + " / " + items.size());
-                    europeana.writeItemThumbnail (item, out, false);
+                    this.writeItemThumbnail (item, out, false);
                     
                 } finally {
                     out.close();
@@ -79,7 +107,7 @@ public class ThumbnailsAccessor
         
         for (int i=0; i<items.size(); i++) {
             EuropeanaItem item = (EuropeanaItem) items.get(i);
-            String url = this.europeana.getItemThumbnailURL (item, false);
+            String url = this.getItemThumbnailURL (item, false);
             item.setSavedBestThumbnail (url);
             if (onlyValid && item.hasBestThumbnailSaved())  res.add (item);
         }
