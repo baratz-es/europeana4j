@@ -1,5 +1,5 @@
 /*
- * ThumbnailsAccessor.java - hackaton2011
+ * ThumbnailsAccessor.java - europeana4j
  * (C) 2011 Digibis S.L.
  */
 
@@ -16,7 +16,10 @@ import org.apache.log4j.Logger;
 
 
 /**
- * @author Administrador
+ * A ThumbnailsAccesor is a tool that makes easier the handling of
+ * thumbnails of the Europeana items.
+ * 
+ * @author Andrés Viedma Peláez
  */
 public class ThumbnailsAccessor
 {
@@ -35,13 +38,13 @@ public class ThumbnailsAccessor
     }
 
     
-    public List copyThumbnails (EuropeanaQuery search, File dir, int maxResults)
+    public List<EuropeanaItem> copyThumbnails (EuropeanaQuery search, File dir, int maxResults)
             throws IOException
     {
         EuropeanaResults res = europeana.search (search, maxResults);
         
-        List items = res.getAllItems();
-        List itemsOk = new ArrayList (items.size());
+        List<EuropeanaItem> items = res.getAllItems();
+        List<EuropeanaItem> itemsOk = new ArrayList<EuropeanaItem> (items.size());
         for (int i=0; i < items.size(); i++) {
             EuropeanaItem item = (EuropeanaItem) items.get(i);
             String id = item.getObjectIdentifier();
@@ -69,11 +72,12 @@ public class ThumbnailsAccessor
         log.info ("Copying finished OK, thumbnails generated: " + itemsOk.size());
         return itemsOk;
     }
+
     
-    public List fillThumbnailURLs (List items, boolean onlyValid)
+    public List<EuropeanaItem> fillThumbnailURLs (List<EuropeanaItem> items, boolean onlyValid)
     {
-        List res = items;
-        if (onlyValid)  res = new ArrayList (items.size());
+        List<EuropeanaItem> res = items;
+        if (onlyValid)  res = new ArrayList<EuropeanaItem> (items.size());
         
         for (int i=0; i<items.size(); i++) {
             EuropeanaItem item = (EuropeanaItem) items.get(i);
