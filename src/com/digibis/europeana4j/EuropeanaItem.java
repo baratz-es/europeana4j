@@ -395,7 +395,9 @@ public class EuropeanaItem
     public String getThumbnailURL()
     {
         try {
-            return "http://europeanastatic.eu/api/image?uri=" + URLEncoder.encode (this.enclosure, "UTF-8");
+        	String encodedThumb = "";
+        	if (this.enclosure != null)  encodedThumb = URLEncoder.encode (this.enclosure, "UTF-8");
+            return "http://europeanastatic.eu/api/image?uri=" + encodedThumb;
             
         } catch (UnsupportedEncodingException e) {
             throw new RuntimeException (e);
@@ -405,7 +407,9 @@ public class EuropeanaItem
     public String getThumbnailOrTypeURL()
     {
         try {
-            return "http://europeanastatic.eu/api/image?uri=" + URLEncoder.encode (this.enclosure, "UTF-8") + "&type=" + this.getType();
+        	String encodedThumb = "";
+        	if (this.enclosure != null)  encodedThumb = URLEncoder.encode (this.enclosure, "UTF-8");
+            return "http://europeanastatic.eu/api/image?uri=" + encodedThumb + "&type=" + this.getType();
             
         } catch (UnsupportedEncodingException e) {
             throw new RuntimeException (e);
