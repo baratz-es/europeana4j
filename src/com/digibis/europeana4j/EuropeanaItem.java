@@ -1,19 +1,29 @@
 /*
- * EuropeanaItem.java - hackaton2011
+ * EuropeanaItem.java - europeana4j
  * (C) 2011 Digibis S.L.
  */
 
 package com.digibis.europeana4j;
 
+import java.io.IOException;
+import java.io.Reader;
 import java.io.UnsupportedEncodingException;
+import java.io.Writer;
+import java.lang.reflect.Type;
 import java.net.URLEncoder;
 import java.util.List;
 
 import org.apache.commons.lang.StringUtils;
 
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
+import com.google.gson.stream.JsonWriter;
+
 
 /**
- * @author Administrador
+ * A EuropeanaItem is the metadata of a work record provided by Europeana.
+ * 
+ * @author Andrés Viedma Peláez
  */
 public class EuropeanaItem
 {
@@ -35,12 +45,12 @@ public class EuropeanaItem
     private String period_end;
     private String place_latitude;
     private String place_longitude;
-    private List period_term;
-    private List period_label;
-    private List place_term;
-    private List place_label;
-    private List concept_term;
-    private List concept_label;
+    private List<String> period_term;
+    private List<String> period_label;
+    private List<String> place_term;
+    private List<String> place_label;
+    private List<String> concept_term;
+    private List<String> concept_label;
     
     // own property
     private String savedBestThumbnail;
@@ -277,7 +287,7 @@ public class EuropeanaItem
     /**
      * @return Devuelve el valor de period_term.
      */
-    public List getPeriod_term ()
+    public List<String> getPeriod_term ()
     {
         return period_term;
     }
@@ -285,7 +295,7 @@ public class EuropeanaItem
     /**
      * @param period_term Nuevo valor para period_term.
      */
-    public void setPeriod_term (List period_term)
+    public void setPeriod_term (List<String> period_term)
     {
         this.period_term = period_term;
     }
@@ -293,7 +303,7 @@ public class EuropeanaItem
     /**
      * @return Devuelve el valor de period_label.
      */
-    public List getPeriod_label ()
+    public List<String> getPeriod_label ()
     {
         return period_label;
     }
@@ -301,7 +311,7 @@ public class EuropeanaItem
     /**
      * @param period_label Nuevo valor para period_label.
      */
-    public void setPeriod_label (List period_label)
+    public void setPeriod_label (List<String> period_label)
     {
         this.period_label = period_label;
     }
@@ -309,7 +319,7 @@ public class EuropeanaItem
     /**
      * @return Devuelve el valor de place_term.
      */
-    public List getPlace_term ()
+    public List<String> getPlace_term ()
     {
         return place_term;
     }
@@ -317,7 +327,7 @@ public class EuropeanaItem
     /**
      * @param place_term Nuevo valor para place_term.
      */
-    public void setPlace_term (List place_term)
+    public void setPlace_term (List<String> place_term)
     {
         this.place_term = place_term;
     }
@@ -325,7 +335,7 @@ public class EuropeanaItem
     /**
      * @return Devuelve el valor de place_label.
      */
-    public List getPlace_label ()
+    public List<String> getPlace_label ()
     {
         return place_label;
     }
@@ -333,7 +343,7 @@ public class EuropeanaItem
     /**
      * @param place_label Nuevo valor para place_label.
      */
-    public void setPlace_label (List place_label)
+    public void setPlace_label (List<String> place_label)
     {
         this.place_label = place_label;
     }
@@ -341,7 +351,7 @@ public class EuropeanaItem
     /**
      * @return Devuelve el valor de concept_term.
      */
-    public List getConcept_term ()
+    public List<String> getConcept_term ()
     {
         return concept_term;
     }
@@ -349,7 +359,7 @@ public class EuropeanaItem
     /**
      * @param concept_term Nuevo valor para concept_term.
      */
-    public void setConcept_term (List concept_term)
+    public void setConcept_term (List<String> concept_term)
     {
         this.concept_term = concept_term;
     }
@@ -357,7 +367,7 @@ public class EuropeanaItem
     /**
      * @return Devuelve el valor de concept_label.
      */
-    public List getConcept_label ()
+    public List<String> getConcept_label ()
     {
         return concept_label;
     }
@@ -365,7 +375,7 @@ public class EuropeanaItem
     /**
      * @param concept_label Nuevo valor para concept_label.
      */
-    public void setConcept_label (List concept_label)
+    public void setConcept_label (List<String> concept_label)
     {
         this.concept_label = concept_label;
     }
@@ -435,4 +445,41 @@ public class EuropeanaItem
     {
         return !StringUtils.isBlank (this.savedBestThumbnail);
     }
+    
+    public String toJSON()
+    {
+        Gson gson = new Gson();
+        return gson.toJson (this);
+    }
+    public void toJSON (Writer out)
+            throws IOException
+    {
+        Gson gson = new Gson();
+        JsonWriter out2 = new JsonWriter (out);
+        gson.toJson (this, EuropeanaItem.class, out2);
+        out2.flush();
+    }
+    public static EuropeanaItem loadJSON (String json)
+    {
+        Gson gson = new Gson();
+        return (EuropeanaItem) gson.fromJson (json, EuropeanaItem.class);
+    }
+    public static EuropeanaItem loadJSON (Reader json)
+    {
+        Gson gson = new Gson();
+        return (EuropeanaItem) gson.fromJson (json, EuropeanaItem.class);
+    }
+    public static List<EuropeanaItem> loadJSONList (String json)
+    {
+        Gson gson = new Gson();
+        Type collectionType = new TypeToken<List<EuropeanaItem>>(){}.getType();
+        return gson.fromJson (json, collectionType);
+    }
+    public static List<EuropeanaItem> loadJSONList (Reader json)
+    {
+        Gson gson = new Gson();
+        Type collectionType = new TypeToken<List<EuropeanaItem>>(){}.getType();
+        return gson.fromJson (json, collectionType);
+    }
+    
 }

@@ -1,19 +1,29 @@
 /*
- * EuropeanaResults.java - hackaton2011
+ * EuropeanaResults.java - europeana4j
  * (C) 2011 Digibis S.L.
  */
 
-
 package com.digibis.europeana4j;
 
-import java.util.Arrays;
+import java.io.IOException;
+import java.io.Reader;
+import java.io.Writer;
+import java.lang.reflect.Type;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import org.apache.commons.lang.ArrayUtils;
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
+import com.google.gson.stream.JsonWriter;
+
 
 /**
- * @author Administrador
+ * A EuropeanaResults is an object encapsulating the results of a query
+ * to Europeana. It can be the result of multiple calls to the Europeana API
+ * with the same query (using pagination of results). 
+ * 
+ * @author Andrés Viedma Peláez
  */
 public class EuropeanaResults
 {
@@ -22,7 +32,7 @@ public class EuropeanaResults
     private long totalResults;
     private long startIndex;
     private long itemsPerPage;
-    private EuropeanaItem[] items;
+    private List<EuropeanaItem> items = new ArrayList<EuropeanaItem>();
     
 
     public EuropeanaResults ()
@@ -101,36 +111,71 @@ public class EuropeanaResults
     {
         this.itemsPerPage = itemsPerPage;
     }
-    /**
-     * @return Devuelve el valor de items.
-     */
-    /*
-    public EuropeanaItem[] getItems()
-    {
-        return (EuropeanaItem[]) items.toArray (new EuropeanaItem[0]);
-    }
-    */
     
-    /**
-     * @param items Nuevo valor para items.
-     */
-    public void setItems (EuropeanaItem[] items)
+    public void addItem (EuropeanaItem item)
     {
-        this.items = items;
+        this.items.add (item);
     }
     
-    public List getAllItems()
+    public void setItems (List<EuropeanaItem> _items)
     {
-        return (this.items == null? Collections.EMPTY_LIST : Arrays.asList (this.items));
+        this.items.clear();
+        this.items.addAll (_items);
+    }
+    
+    public List<EuropeanaItem> getAllItems()
+    {
+        if (this.items == null)
+            return Collections.emptyList();
+        else
+            return Collections.unmodifiableList (this.items);
     }
     
     public long getItemCount()
     {
-        return (this.items == null? 0 : this.items.length);
+        return (this.items == null? 0 : this.items.size());
     }
     
     public void acumular (EuropeanaResults res2)
     {
-        this.items = (EuropeanaItem[]) ArrayUtils.addAll (this.items, res2.items);
+        this.items.addAll (res2.items);
     }
+    
+    public String toJSON()
+    {
+        Gson gson = new Gson();
+        return gson.toJson (this);
+    }
+    public void toJSON (Writer out)
+            throws IOException
+    {
+        Gson gson = new Gson();
+        JsonWriter out2 = new JsonWriter (out);
+        gson.toJson (this, EuropeanaResults.class, out2);
+        out2.flush();
+    }
+    
+    public static EuropeanaResults loadJSON (String json)
+    {
+        Gson gson = new Gson();
+        return (EuropeanaResults) gson.fromJson (json, EuropeanaResults.class);
+    }
+    public static EuropeanaResults loadJSON (Reader json)
+    {
+        Gson gson = new Gson();
+        return (EuropeanaResults) gson.fromJson (json, EuropeanaResults.class);
+    }
+    public static List<EuropeanaResults> loadJSONList (String json)
+    {
+        Gson gson = new Gson();
+        Type collectionType = new TypeToken<List<EuropeanaResults>>(){}.getType();
+        return gson.fromJson (json, collectionType);
+    }
+    public static List<EuropeanaResults> loadJSONList (Reader json)
+    {
+        Gson gson = new Gson();
+        Type collectionType = new TypeToken<List<EuropeanaResults>>(){}.getType();
+        return gson.fromJson (json, collectionType);
+    }
+    
 }
