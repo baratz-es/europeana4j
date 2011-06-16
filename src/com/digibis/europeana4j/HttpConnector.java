@@ -23,10 +23,10 @@ import org.apache.commons.httpclient.params.HttpMethodParams;
  */
 public class HttpConnector
 {
-    private static final int REINTENTOS_CONEXION = 3;
+    private static final int CONNECTION_RETRIES = 3;
     private static final int TIMEOUT_CONNECTION = 40000;
-    private static final int PETICION_CORRECTA_INICIO = 200;    
-    private static final int PETICION_CORRECTA_FIN = 299;    
+    private static final int STATUS_OK_START = 200;    
+    private static final int STATUS_OK_END = 299;    
 
     private HttpClient httpClient = null;
     
@@ -34,16 +34,21 @@ public class HttpConnector
     public String getURLContent (String url)
             throws IOException
     {
-        HttpClient client = this.getHttpClient (REINTENTOS_CONEXION, TIMEOUT_CONNECTION);
+        HttpClient client = this.getHttpClient (CONNECTION_RETRIES, TIMEOUT_CONNECTION);
         GetMethod consulta = new GetMethod (url);
-        client.executeMethod (consulta);
         
-        if (consulta.getStatusCode ()>= PETICION_CORRECTA_INICIO && consulta.getStatusCode ()<=PETICION_CORRECTA_FIN) {
-            String res = consulta.getResponseBodyAsString();
+        try {
+            client.executeMethod (consulta);
+            
+            if (consulta.getStatusCode ()>= STATUS_OK_START && consulta.getStatusCode ()<=STATUS_OK_END) {
+                String res = consulta.getResponseBodyAsString();
+                return res;
+            } else {
+                return null;
+            }
+            
+        } finally {
             consulta.releaseConnection();
-            return res;
-        } else {
-            return null;
         }
     }
     
@@ -58,29 +63,34 @@ public class HttpConnector
     public boolean writeURLContent (String url, OutputStream out, String requiredMime)
             throws IOException
     {
-        HttpClient client = this.getHttpClient (REINTENTOS_CONEXION, TIMEOUT_CONNECTION);
+        HttpClient client = this.getHttpClient (CONNECTION_RETRIES, TIMEOUT_CONNECTION);
         GetMethod consulta = new GetMethod (url);
-        client.executeMethod (consulta);
-        
-        Header tipoMimeHead = consulta.getResponseHeader ("Content-Type");
-        String tipoMimeResp = "";
-        if (tipoMimeHead != null)  tipoMimeResp = tipoMimeHead.getValue();
-        
-        if (consulta.getStatusCode ()>= PETICION_CORRECTA_INICIO && consulta.getStatusCode ()<=PETICION_CORRECTA_FIN
-                && ((requiredMime == null) || ((tipoMimeResp != null) && tipoMimeResp.contains (requiredMime)))) {
-            InputStream in = consulta.getResponseBodyAsStream();
+        try {
+            client.executeMethod (consulta);
             
-            // Copy input stream to output stream
-            byte[] b = new byte [4 * 1024];
-            int read;
-            while ((read = in.read(b)) != -1) {
-                out.write(b, 0, read);
+            Header tipoMimeHead = consulta.getResponseHeader ("Content-Type");
+            String tipoMimeResp = "";
+            if (tipoMimeHead != null)  tipoMimeResp = tipoMimeHead.getValue();
+            
+            if (consulta.getStatusCode ()>= STATUS_OK_START && consulta.getStatusCode ()<=STATUS_OK_END
+                    && ((requiredMime == null) || ((tipoMimeResp != null) && tipoMimeResp.contains (requiredMime)))) {
+                InputStream in = consulta.getResponseBodyAsStream();
+                
+                // Copy input stream to output stream
+                byte[] b = new byte [4 * 1024];
+                int read;
+                while ((read = in.read(b)) != -1) {
+                    out.write(b, 0, read);
+                }
+                
+                consulta.releaseConnection();
+                return true;
+            } else {
+                return false;
             }
             
+        } finally {
             consulta.releaseConnection();
-            return true;
-        } else {
-            return false;
         }
     }
     
