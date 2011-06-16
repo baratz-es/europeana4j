@@ -51,8 +51,22 @@ public class EuropeanaConnection
         }
         return res;
     }
+
     
     public EuropeanaResults searchPage (EuropeanaQuery search, long startPage)
+            throws IOException
+    {
+        String json = this.searchJsonPage (search, startPage);
+        
+        // Load results object from JSON
+        Gson gson = new Gson();
+        EuropeanaResults res = (EuropeanaResults) gson.fromJson (json, EuropeanaResults.class);
+        
+        return res;
+    }
+
+
+    public String searchJsonPage (EuropeanaQuery search, long startPage)
             throws IOException
     {
         String cadenaBusq = search.getQueryString();
@@ -96,12 +110,8 @@ public class EuropeanaConnection
         // Namespaces are removed
         jSON = jSON.replace ("europeana:", "");
         jSON = jSON.replace ("enrichment:", "");
-
-        // Load results object from JSON
-        Gson gson = new Gson();
-        EuropeanaResults res = (EuropeanaResults) gson.fromJson (jSON, EuropeanaResults.class);
         
-        return res;
+        return jSON;
     }
 
     
