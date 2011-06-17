@@ -22,13 +22,15 @@ public class Europeana4jMain
         try {
             long ms0 = System.currentTimeMillis();
             
+            String apiKey = args[0];
+            
             EuropeanaQuery busq = new EuropeanaQuery();
             busq.setGeneralTerms ("women");
             busq.setType ("IMAGE");
             busq.setProvider ("Hispana");
-            EuropeanaConnection europeana = new EuropeanaConnection ("QYLCOXOPNF");
-            //EuropeanaResults res = europeana.searchPage (busq, 10);
+            EuropeanaConnection europeana = new EuropeanaConnection (apiKey);
             EuropeanaResults res = europeana.search (busq, 1000);
+            
 //            ThumbnailsAccessor thumber = new ThumbnailsAccessor (europeana);
 //            File dir = new File ("C:\\Proj\\Java\\hackaton2011\\test\\thumbs_women");
 //            List itemsOk = thumber.copyThumbnails (busq, dir, 1000);
