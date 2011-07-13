@@ -253,6 +253,27 @@ public class EuropeanaQuery
         }
         buf.append (")");
     }
+
+    public String getNotProvider ()
+    {
+        return notProvider;
+    }
+
+    public void setNotProvider (String notProvider)
+    {
+        this.notProvider = notProvider;
+    }
+
+    public String getNotDataProvider ()
+    {
+        return notDataProvider;
+    }
+
+    public void setNotDataProvider (String notDataProvider)
+    {
+        this.notDataProvider = notDataProvider;
+    }
     
+ 
     
 }
