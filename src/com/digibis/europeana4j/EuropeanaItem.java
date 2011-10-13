@@ -21,12 +21,13 @@ import com.google.gson.stream.JsonWriter;
 /**
  * A EuropeanaItem is the metadata of a work record provided by Europeana.
  * 
- * @author Andr�s Viedma Pel�ez
+ * @author Andres Viedma Pelaez
  */
 public class EuropeanaItem
 {
     private String title;
     private String link;
+    private String guid;
     private String description;
     private String enclosure;
 
@@ -432,13 +433,23 @@ public class EuropeanaItem
             return this.link.substring (iPart + 1);
     }
 
+    
+    public String getGuid()
+    {
+        return guid;
+    }
+
+    public void setGuid (String guid)
+    {
+        this.guid = guid;
+    }
+
+    /**
+     * Returns the URL of the digital object in Europeana.
+     */
     public String getObjectURL()
     {
-        int iPart = this.link.indexOf (".srw");
-        if (iPart < 0)
-            return null;
-        else
-            return this.link.substring (0, iPart);
+        return this.getGuid();
     }
 
     /**
