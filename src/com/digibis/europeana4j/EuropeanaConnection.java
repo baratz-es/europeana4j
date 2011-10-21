@@ -98,7 +98,9 @@ public class EuropeanaConnection
                 buf.append ("\": \"");
                 int iLastQuote = jsonLine.lastIndexOf ("\"");
                 String fieldValue = jsonLine.substring (iSep + 4, iLastQuote);
-                fieldValue = fieldValue.replace ("\"", "\\\"");
+                if (fieldValue.contains ("\"") && !fieldValue.contains ("\\\"")){
+                    fieldValue = fieldValue.replace ("\"", "\\\"");
+                }
                 buf.append (fieldValue);
                 buf.append (jsonLine.substring (iLastQuote));
             }
