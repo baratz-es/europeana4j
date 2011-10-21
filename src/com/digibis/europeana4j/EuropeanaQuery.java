@@ -202,8 +202,9 @@ public class EuropeanaQuery
     {
         StringBuffer buf = new StringBuffer();
 
-        this.addBusquedaCampo (buf, null, this.wholeSubQuery);
-        
+        if(this.wholeSubQuery!=null && this.wholeSubQuery.trim ().length ()>0){
+            buf.append (this.wholeSubQuery);
+        }
         this.addBusquedaCampo (buf, "text", this.generalTerms);
         this.addBusquedaCampo (buf, "creator", this.creator);
         this.addBusquedaCampo (buf, "title", this.title);
