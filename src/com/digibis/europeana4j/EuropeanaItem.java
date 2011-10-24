@@ -426,11 +426,17 @@ public class EuropeanaItem
     {
         String part0 = this.getObjectURL();
         if (part0 == null)  return null;
-        int iPart = this.link.lastIndexOf ("/");
-        if (iPart < 0)
+        int iPart = part0.lastIndexOf ("/");
+        if (iPart < 0) {
             return null;
-        else
-            return this.link.substring (iPart + 1);
+        } else {
+            part0 = part0.substring (iPart + 1);
+            iPart = part0.indexOf (".");
+            if (iPart > 0) {
+                part0 = part0.substring (0, iPart);
+            }
+            return part0;
+        }
     }
 
     
