@@ -459,6 +459,18 @@ public class EuropeanaItem
     }
 
     /**
+     * Returns the URL of the digital object in Europeana in SRW format.
+     */
+    public String getSRWURL()
+    {
+        int idx = this.guid.lastIndexOf("."); 
+        if (idx != -1)
+            return this.guid.substring (0, idx) + ".srw";
+        else
+        	return this.guid + ".srw";
+    }
+    
+    /**
      * @return Devuelve el valor de savedBestThumbnail.
      */
     public String getSavedBestThumbnail ()

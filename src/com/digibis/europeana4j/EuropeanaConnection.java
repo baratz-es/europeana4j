@@ -116,6 +116,36 @@ public class EuropeanaConnection
         return jSON;
     }
 
+    /**
+     * Gets the result to call to Europeana API with the passed url.
+     * 
+     * @param item  An Europeana item, as returned by a search.
+     * @return returns the XML content as String.
+     * @throws IOException if an error occurs.
+     */
+    public String getSRWRecordAsString (EuropeanaItem item)
+            throws IOException
+    {
+        String res = null;
+
+        if (item != null) {
+            String url = item.getSRWURL();
+            if (url != null) {    
+                // If URL contains querystring then the apikey is added like a new parameter
+                if (url.indexOf ('?') != -1)
+                    url += "&wskey=" + this.apiKey;
+                // Otherwise, the apikey is the complete querystring 
+                else
+                    url += "?wskey=" + this.apiKey;
+                
+                // Call the url
+                log.fine ("Call to Europeana API: " + url);
+                res = http.getURLContent (url);
+            }
+        }
+        
+        return res;
+    }
     
     private String getJSONResult (String url)
             throws IOException
