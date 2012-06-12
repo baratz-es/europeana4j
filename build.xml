@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<!--
+	Script de compilación / deploy para el proyecto JCommons.
+-->
+<project name="JCommons" default="build" basedir=".">
+	<property name="home" value="${basedir}" />
+
+	<property name="src" value="${home}/src" />
+
+	<property name="lib" value="${home}/lib" />
+
+	<property name="installdir" value="${home}/build" />
+	<property name="classes" value="${home}/bin" />
+	<property name="classes_test" value="${home}/bin_test" />
+
+
+	<!-- Construye los jar -->
+	<target name="make_install" depends="build, make_jars" />
+	<target name="make_install_nodata" depends="compile, make_jars" />
+
+	<target name="make_jars">
+		<mkdir dir="${installdir}"/>
+
+		<mkdir dir="${installdir}/lib"/>
+		<copy todir="${installdir}/lib">
+			<fileset dir="${lib}" />
+		</copy>
+		<mkdir dir="${installdir}/src"/>
+		<copy todir="${installdir}/src">
+			<fileset dir="${src}" />
+		</copy>
+
+		<jar destfile="${home}/build/europeana4j.jar"
+			basedir="${classes}"
+		/>
+		
+		<mkdir dir="${installdir}/javadoc"/>
+		<javadoc sourcepath="${src}"
+				 destdir="${installdir}/javadoc"
+				 />
+		
+		<zip destfile="${installdir}/europeana4j.zip"
+			 basedir="${installdir}"
+			 excludes="europeana4j.zip"
+			 />
+	</target>
+	
+	<!-- Limpia los jar -->
+	<target name="clean_install">
+		<delete dir="${installdir}" />
+	</target>
+
+	<!-- Reconstruye los jar -->
+	<target name="remake_install" depends="clean_install, make_install" />
+	
+	<!-- Limpia el directorio de compilación -->
+	<target name="clean">
+		<delete dir="${classes}" />
+	</target>
+
+	<!-- Compila el código fuente (y copia los ficheros que van con los fuentes) -->
+	<target name="compile">
+		<mkdir dir="${classes}"/>
+		<javac srcdir="${src}"
+				destdir="${classes}"
+				debug="on"
+				optimize="off">
+		    <classpath>
+		        <fileset dir="${lib}">
+		            <include name="**/*.jar"/>
+		        </fileset>
+		    </classpath>
+		</javac>
+        <copy todir="${classes}">
+            <fileset dir="${src}">
+                <exclude name="**/*.java"/>
+                <exclude name="**/vssver.scc"/>
+                <exclude name="**/.svn"/>
+                <include name="**"/>
+            </fileset>
+        </copy>
+	</target>
+	
+	<!-- Construye el proyecto (aparte jar's) -->
+	<target name="build" depends="compile, make_jars" />
+	
+	<!-- Reconstruye todo el proyecto, incluyendo los jar's -->
+	<target name="make_all" depends="clean, build, remake_install" />
+</project>
