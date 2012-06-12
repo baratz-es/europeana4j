@@ -10,7 +10,7 @@ package com.digibis.europeana4j;
  * The EuropeanaQuery is an encapsulated query to a EuropeanaConnection
  * object.
  * 
- * @author Andr�s Viedma Pel�ez
+ * @author Andres Viedma Pelaez
  */
 public class EuropeanaQuery
 {
@@ -29,175 +29,155 @@ public class EuropeanaQuery
     private String country;
     private String language;
     
+    /**
+     * Creates an empry query.
+     */
     public EuropeanaQuery ()
     {
     }
 
-    public EuropeanaQuery (String cadenaLibre)
+    /**
+     * Creates a query with a query string.
+     */
+    public EuropeanaQuery (String query)
     {
-        this.wholeSubQuery = cadenaLibre;
+        this.wholeSubQuery = query;
     }
 
     /**
-     * @return Devuelve el valor de cadenaLibre.
+     * Restricts by a subquery (a whole subquery with operators and fields is allowed)
      */
+    public void setWholeSubQuery (String cadenaLibre)
+    {
+        this.wholeSubQuery = cadenaLibre;
+    }
     public String getWholeSubQuery ()
     {
         return wholeSubQuery;
     }
 
     /**
-     * @param cadenaLibre Nuevo valor para cadenaLibre.
-     */
-    public void setWholeSubQuery (String cadenaLibre)
-    {
-        this.wholeSubQuery = cadenaLibre;
-    }
-
-    /**
-     * @return Devuelve el valor de terminosTodosCampos.
-     */
-    public String getGeneralTerms ()
-    {
-        return generalTerms;
-    }
-
-    /**
-     * @param terminosTodosCampos Nuevo valor para terminosTodosCampos.
+     * Restricts by general terms, to be searched in every field.
      */
     public void setGeneralTerms (String terminosTodosCampos)
     {
         this.generalTerms = terminosTodosCampos;
     }
-
-    /**
-     * @return Devuelve el valor de provider.
-     */
-    public String getProvider ()
+    public String getGeneralTerms ()
     {
-        return provider;
+        return generalTerms;
     }
 
+
     /**
-     * @param provider Nuevo valor para provider.
+     * Restricts by provider.
      */
     public void setProvider (String provider)
     {
         this.provider = provider;
     }
+    public String getProvider ()
+    {
+        return provider;
+    }
 
+    
     /**
-     * @return Devuelve el valor de dataProvider.
+     * Restricts by data provider.
      */
+    public void setDataProvider (String dataProvider)
+    {
+        this.dataProvider = dataProvider;
+    }
     public String getDataProvider ()
     {
         return dataProvider;
     }
 
     /**
-     * @param dataProvider Nuevo valor para dataProvider.
+     * Restricts by creator.
      */
-    public void setDataProvider (String dataProvider)
+    public void setCreator (String creator)
     {
-        this.dataProvider = dataProvider;
+        this.creator = creator;
     }
-
-    /**
-     * @return Devuelve el valor de creator.
-     */
     public String getCreator ()
     {
         return creator;
     }
 
     /**
-     * @param creator Nuevo valor para creator.
+     * Restricts by title.
      */
-    public void setCreator (String creator)
+    public void setTitle (String title)
     {
-        this.creator = creator;
+        this.title = title;
     }
-    
-    /**
-     * @return Devuelve el valor de title.
-     */
     public String getTitle ()
     {
         return title;
     }
 
     /**
-     * @param title Nuevo valor para title.
+     * Restricts by date.
      */
-    public void setTitle (String title)
+    public void setDate (String date)
     {
-        this.title = title;
+        this.date = date;
     }
-
-    /**
-     * @return Devuelve el valor de date.
-     */
     public String getDate ()
     {
         return date;
     }
 
     /**
-     * @param date Nuevo valor para date.
-     */
-    public void setDate (String date)
-    {
-        this.date = date;
-    }
-
-    /**
-     * @return Devuelve el valor de subject.
-     */
-    public String getSubject ()
-    {
-        return subject;
-    }
-    
-    /**
-     * @return Devuelve el valor de type.
-     */
-    public String getType ()
-    {
-        return type;
-    }
-
-    /**
-     * @param type Nuevo valor para type.
-     */
-    public void setType (String type)
-    {
-        this.type = type;
-    }
-    
-    public String getCountry() {
-		return country;
-	}
-
-	public void setCountry(String country) {
-		this.country = country;
-	}
-
-	public String getLanguage() {
-		return language;
-	}
-
-	public void setLanguage(String language) {
-		this.language = language;
-	}
-
-	/**
-     * @param subject Nuevo valor para subject.
+     * Restricts by subject.
      */
     public void setSubject (String subject)
     {
         this.subject = subject;
     }
 
+    public String getSubject ()
+    {
+        return subject;
+    }
+    
+    /**
+     * Restricts by type.
+     */
+    public void setType (String type)
+    {
+        this.type = type;
+    }
+    public String getType ()
+    {
+        return type;
+    }
+
+    /**
+     * Restricts by provider country.
+     */
+    public void setCountry(String country) {
+        this.country = country;
+    }
+    public String getCountry() {
+		return country;
+	}
+
+    /**
+     * Restricts by provider language.
+     */
+    public void setLanguage(String language) {
+        this.language = language;
+    }
+	public String getLanguage() {
+		return language;
+	}
+
+    /**
+     * Returns the Europeana query string.
+     */
     public String getQueryString()
     {
         StringBuffer buf = new StringBuffer();
@@ -255,26 +235,30 @@ public class EuropeanaQuery
         buf.append (")");
     }
 
+
+    /**
+     * Restricts by provider negatively (not this provider).
+     */
+    public void setNotProvider (String notProvider)
+    {
+        this.notProvider = notProvider;
+    }
     public String getNotProvider ()
     {
         return notProvider;
     }
 
-    public void setNotProvider (String notProvider)
-    {
-        this.notProvider = notProvider;
-    }
 
-    public String getNotDataProvider ()
-    {
-        return notDataProvider;
-    }
-
+    /**
+     * Restricts by data provider negatively (not this data provider).
+     */
     public void setNotDataProvider (String notDataProvider)
     {
         this.notDataProvider = notDataProvider;
     }
-    
- 
+    public String getNotDataProvider ()
+    {
+        return notDataProvider;
+    }
     
 }

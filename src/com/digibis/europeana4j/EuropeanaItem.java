@@ -30,6 +30,9 @@ public class EuropeanaItem
     private String guid;
     private String description;
     private String enclosure;
+    
+    // dcterms:
+    private List<String> isPartOf;
 
     // europeana:
     private String year;
@@ -59,326 +62,42 @@ public class EuropeanaItem
     {
     }
 
-    /**
-     * @return Devuelve el valor de title.
+    /*
+     ********* CONVENIENCE METHODS **********
      */
-    public String getTitle ()
-    {
-        return title;
+    
+    /**
+     * Returns true if the item is classified as textual material
+     */
+    public boolean isText() {
+        return "TEXT".equals (this.type);
+    }
+    
+    /**
+     * Returns true if the item is classified as image material
+     */
+    public boolean isImage() {
+        return "IMAGE".equals (this.type);
+    }
+    
+    /**
+     * Returns true if the item is classified as sound material
+     */
+    public boolean isSound() {
+        return "SOUND".equals (this.type);
+    }
+    
+    /**
+     * Returns true if the item is classified as video material
+     */
+    public boolean isVideo() {
+        return "VIDEO".equals (this.type);
     }
 
-    /**
-     * @param title Nuevo valor para title.
-     */
-    public void setTitle (String title)
-    {
-        this.title = title;
-    }
 
     /**
-     * @return Devuelve el valor de link.
+     * Returns the main creator of the item
      */
-    public String getLink ()
-    {
-        return link;
-    }
-
-    /**
-     * @param link Nuevo valor para link.
-     */
-    public void setLink (String link)
-    {
-        this.link = link;
-    }
-
-    /**
-     * @return Devuelve el valor de description.
-     */
-    public String getDescription ()
-    {
-        return description;
-    }
-
-    /**
-     * @param description Nuevo valor para description.
-     */
-    public void setDescription (String description)
-    {
-        this.description = description;
-    }
-
-    /**
-     * @return Devuelve el valor de enclosure.
-     */
-    public String getEnclosure ()
-    {
-        return enclosure;
-    }
-
-    /**
-     * @param enclosure Nuevo valor para enclosure.
-     */
-    public void setEnclosure (String enclosure)
-    {
-        this.enclosure = enclosure;
-    }
-
-    /**
-     * @return Devuelve el valor de year.
-     */
-    public String getYear ()
-    {
-        return year;
-    }
-
-    /**
-     * @param year Nuevo valor para year.
-     */
-    public void setYear (String year)
-    {
-        this.year = year;
-    }
-
-    /**
-     * @return Devuelve el valor de language.
-     */
-    public String getLanguage ()
-    {
-        return language;
-    }
-
-    /**
-     * @param language Nuevo valor para language.
-     */
-    public void setLanguage (String language)
-    {
-        this.language = language;
-    }
-
-    /**
-     * @return Devuelve el valor de type.
-     */
-    public String getType ()
-    {
-        return type;
-    }
-
-    /**
-     * @param type Nuevo valor para type.
-     */
-    public void setType (String type)
-    {
-        this.type = type;
-    }
-
-    /**
-     * @return Devuelve el valor de provider.
-     */
-    public String getProvider ()
-    {
-        return provider;
-    }
-
-    /**
-     * @param provider Nuevo valor para provider.
-     */
-    public void setProvider (String provider)
-    {
-        this.provider = provider;
-    }
-
-    /**
-     * @return Devuelve el valor de dataProvider.
-     */
-    public String getDataProvider ()
-    {
-        return dataProvider;
-    }
-
-    /**
-     * @param dataProvider Nuevo valor para dataProvider.
-     */
-    public void setDataProvider (String dataProvider)
-    {
-        this.dataProvider = dataProvider;
-    }
-
-    /**
-     * @return Devuelve el valor de rights.
-     */
-    public String getRights ()
-    {
-        return rights;
-    }
-
-    /**
-     * @param rights Nuevo valor para rights.
-     */
-    public void setRights (String rights)
-    {
-        this.rights = rights;
-    }
-
-    /**
-     * @return Devuelve el valor de period_begin.
-     */
-    public String getPeriod_begin ()
-    {
-        return period_begin;
-    }
-
-    /**
-     * @param period_begin Nuevo valor para period_begin.
-     */
-    public void setPeriod_begin (String period_begin)
-    {
-        this.period_begin = period_begin;
-    }
-
-    /**
-     * @return Devuelve el valor de period_end.
-     */
-    public String getPeriod_end ()
-    {
-        return period_end;
-    }
-
-    /**
-     * @param period_end Nuevo valor para period_end.
-     */
-    public void setPeriod_end (String period_end)
-    {
-        this.period_end = period_end;
-    }
-
-    /**
-     * @return Devuelve el valor de place_latitude.
-     */
-    public String getPlace_latitude ()
-    {
-        return place_latitude;
-    }
-
-    /**
-     * @param place_latitude Nuevo valor para place_latitude.
-     */
-    public void setPlace_latitude (String place_latitude)
-    {
-        this.place_latitude = place_latitude;
-    }
-
-    /**
-     * @return Devuelve el valor de place_longitude.
-     */
-    public String getPlace_longitude ()
-    {
-        return place_longitude;
-    }
-
-    /**
-     * @param place_longitude Nuevo valor para place_longitude.
-     */
-    public void setPlace_longitude (String place_longitude)
-    {
-        this.place_longitude = place_longitude;
-    }
-
-    /**
-     * @return Devuelve el valor de period_term.
-     */
-    public List<String> getPeriod_term ()
-    {
-        return period_term;
-    }
-
-    /**
-     * @param period_term Nuevo valor para period_term.
-     */
-    public void setPeriod_term (List<String> period_term)
-    {
-        this.period_term = period_term;
-    }
-
-    /**
-     * @return Devuelve el valor de period_label.
-     */
-    public List<String> getPeriod_label ()
-    {
-        return period_label;
-    }
-
-    /**
-     * @param period_label Nuevo valor para period_label.
-     */
-    public void setPeriod_label (List<String> period_label)
-    {
-        this.period_label = period_label;
-    }
-
-    /**
-     * @return Devuelve el valor de place_term.
-     */
-    public List<String> getPlace_term ()
-    {
-        return place_term;
-    }
-
-    /**
-     * @param place_term Nuevo valor para place_term.
-     */
-    public void setPlace_term (List<String> place_term)
-    {
-        this.place_term = place_term;
-    }
-
-    /**
-     * @return Devuelve el valor de place_label.
-     */
-    public List<String> getPlace_label ()
-    {
-        return place_label;
-    }
-
-    /**
-     * @param place_label Nuevo valor para place_label.
-     */
-    public void setPlace_label (List<String> place_label)
-    {
-        this.place_label = place_label;
-    }
-
-    /**
-     * @return Devuelve el valor de concept_term.
-     */
-    public List<String> getConcept_term ()
-    {
-        return concept_term;
-    }
-
-    /**
-     * @param concept_term Nuevo valor para concept_term.
-     */
-    public void setConcept_term (List<String> concept_term)
-    {
-        this.concept_term = concept_term;
-    }
-
-    /**
-     * @return Devuelve el valor de concept_label.
-     */
-    public List<String> getConcept_label ()
-    {
-        return concept_label;
-    }
-
-    /**
-     * @param concept_label Nuevo valor para concept_label.
-     */
-    public void setConcept_label (List<String> concept_label)
-    {
-        this.concept_label = concept_label;
-    }
-
     public String getCreator()
     {
         if (this.description == null)  return null;
@@ -393,6 +112,10 @@ public class EuropeanaItem
         return quitar2Derechos;
     }
     
+    /**
+     * Returns the URL of the item thumbnail. This is the thumbnail generated
+     * by Europeana.
+     */
     public String getThumbnailURL()
     {
         try {
@@ -405,6 +128,10 @@ public class EuropeanaItem
         }
     }
     
+    /**
+     * Returns the URL of the item thumbnail. If the item does not provide a
+     * thumbnail, it returns the URL of the thumbnail of the type of item.
+     */
     public String getThumbnailOrTypeURL()
     {
         try {
@@ -416,12 +143,55 @@ public class EuropeanaItem
             throw new RuntimeException (e);
         }
     }
+
     
+    /**
+     * Returns the URL of the item thumbnail, as provided by the data provider.
+     * The URL provided by getThumbnailURL and getThumbnailOrTypeURL is expected
+     * to be more stable than this one. But in the other hand, this one might be
+     * larger than the other.
+     */
     public String getOriginalThumbnailURL()
     {
         return this.enclosure;
     }
+
+    /**
+     * This property allows the user to choose the "best" thumbnail
+     * between the original one as provided by the data provider, and
+     * the one generated by Europeana.
+     */
+    public String getSavedBestThumbnail ()
+    {
+        return savedBestThumbnail;
+    }
+    public void setSavedBestThumbnail (String savedBestThumbnail)
+    {
+        this.savedBestThumbnail = savedBestThumbnail;
+    }
     
+    public boolean hasBestThumbnailSaved()
+    {
+        return ((this.savedBestThumbnail != null) && (this.savedBestThumbnail.length() > 0));
+    }
+
+
+    /**
+     * Returns the "best" thumbnail URL. If the user has chosen a thumbnail (get/setSavedBestThumbnail),
+     * it returns that one, otherwise ir returns the one provided by Europeana.
+     */
+    public String getBestThumbnail()
+    {
+        if (this.hasBestThumbnailSaved())
+            return this.savedBestThumbnail;
+        else
+            return this.getThumbnailOrTypeURL();
+    }
+
+    
+    /**
+     * Returns the object unique identifier.
+     */
     public String getObjectIdentifier()
     {
         String part0 = this.getObjectURL();
@@ -440,16 +210,6 @@ public class EuropeanaItem
     }
 
     
-    public String getGuid()
-    {
-        return guid;
-    }
-
-    public void setGuid (String guid)
-    {
-        this.guid = guid;
-    }
-
     /**
      * Returns the URL of the digital object in Europeana.
      */
@@ -460,6 +220,8 @@ public class EuropeanaItem
 
     /**
      * Returns the URL of the digital object in Europeana in SRW format.
+     * This URL provides additional information of the item, not present
+     * in this EuropeanaItem object.
      */
     public String getSRWURL()
     {
@@ -470,42 +232,23 @@ public class EuropeanaItem
         	return this.guid + ".srw";
     }
     
-    /**
-     * @return Devuelve el valor de savedBestThumbnail.
-     */
-    public String getSavedBestThumbnail ()
-    {
-        return savedBestThumbnail;
-    }
 
     /**
-     * @param savedBestThumbnail Nuevo valor para savedBestThumbnail.
+     * Returns a JSON representation of this item. This JSON representation
+     * will be slightly different to the one provided by the Europeana API,
+     * with no namespaces information.
      */
-    public void setSavedBestThumbnail (String savedBestThumbnail)
-    {
-        this.savedBestThumbnail = savedBestThumbnail;
-    }
-    
-    public boolean hasBestThumbnailSaved()
-    {
-        return ((this.savedBestThumbnail != null) && (this.savedBestThumbnail.length() > 0));
-    }
-
-
-    public String getBestThumbnail()
-    {
-        if (this.hasBestThumbnailSaved())
-            return this.savedBestThumbnail;
-        else
-            return this.getThumbnailOrTypeURL();
-    }
-
-    
     public String toJSON()
     {
         Gson gson = new Gson();
         return gson.toJson (this);
     }
+    
+    /**
+     * Writes a JSON representation of this item. This JSON representation
+     * will be slightly different to the one provided by the Europeana API,
+     * with no namespaces information.
+     */
     public void toJSON (Writer out)
             throws IOException
     {
@@ -514,27 +257,253 @@ public class EuropeanaItem
         gson.toJson (this, EuropeanaItem.class, out2);
         out2.flush();
     }
+    
+    /**
+     * Creates an item from a JSON representation. The expected JSON representation
+     * will be slightly different to the one provided by the Europeana API,
+     * with no namespaces information.
+     */
     public static EuropeanaItem loadJSON (String json)
     {
         Gson gson = new Gson();
         return (EuropeanaItem) gson.fromJson (json, EuropeanaItem.class);
     }
+    
+    /**
+     * Creates an item from a JSON representation. The expected JSON representation
+     * will be slightly different to the one provided by the Europeana API,
+     * with no namespaces information.
+     */
     public static EuropeanaItem loadJSON (Reader json)
     {
         Gson gson = new Gson();
         return (EuropeanaItem) gson.fromJson (json, EuropeanaItem.class);
     }
+    
+    /**
+     * Creates a list of items from a JSON representation. The expected JSON representation
+     * will be slightly different to the one provided by the Europeana API,
+     * with no namespaces information.
+     */
     public static List<EuropeanaItem> loadJSONList (String json)
     {
         Gson gson = new Gson();
         Type collectionType = new TypeToken<List<EuropeanaItem>>(){}.getType();
         return gson.fromJson (json, collectionType);
     }
+    
+    /**
+     * Creates a list of items from a JSON representation. The expected JSON representation
+     * will be slightly different to the one provided by the Europeana API,
+     * with no namespaces information.
+     */
     public static List<EuropeanaItem> loadJSONList (Reader json)
     {
         Gson gson = new Gson();
         Type collectionType = new TypeToken<List<EuropeanaItem>>(){}.getType();
         return gson.fromJson (json, collectionType);
+    }
+
+    /*
+     ********* DIRECT PROPERTY GETTERS / SETTERS **********
+     */
+    
+    public String getTitle ()
+    {
+        return title;
+    }
+    public void setTitle (String title)
+    {
+        this.title = title;
+    }
+
+    public String getLink ()
+    {
+        return link;
+    }
+    public void setLink (String link)
+    {
+        this.link = link;
+    }
+
+    public String getDescription ()
+    {
+        return description;
+    }
+    public void setDescription (String description)
+    {
+        this.description = description;
+    }
+
+    public String getEnclosure ()
+    {
+        return enclosure;
+    }
+    public void setEnclosure (String enclosure)
+    {
+        this.enclosure = enclosure;
+    }
+
+    public String getGuid()
+    {
+        return guid;
+    }
+    public void setGuid (String guid)
+    {
+        this.guid = guid;
+    }
+
+    public String getYear ()
+    {
+        return year;
+    }
+    public void setYear (String year)
+    {
+        this.year = year;
+    }
+
+    public String getLanguage ()
+    {
+        return language;
+    }
+    public void setLanguage (String language)
+    {
+        this.language = language;
+    }
+
+    public String getType()
+    {
+        return type;
+    }
+    public void setType (String type)
+    {
+        this.type = type;
+    }
+
+    public String getProvider ()
+    {
+        return provider;
+    }
+    public void setProvider (String provider)
+    {
+        this.provider = provider;
+    }
+
+    public String getDataProvider ()
+    {
+        return dataProvider;
+    }
+    public void setDataProvider (String dataProvider)
+    {
+        this.dataProvider = dataProvider;
+    }
+
+    public String getRights ()
+    {
+        return rights;
+    }
+    public void setRights (String rights)
+    {
+        this.rights = rights;
+    }
+
+    public String getPeriod_begin ()
+    {
+        return period_begin;
+    }
+    public void setPeriod_begin (String period_begin)
+    {
+        this.period_begin = period_begin;
+    }
+
+    public String getPeriod_end ()
+    {
+        return period_end;
+    }
+    public void setPeriod_end (String period_end)
+    {
+        this.period_end = period_end;
+    }
+
+    public String getPlace_latitude ()
+    {
+        return place_latitude;
+    }
+    public void setPlace_latitude (String place_latitude)
+    {
+        this.place_latitude = place_latitude;
+    }
+
+    public String getPlace_longitude ()
+    {
+        return place_longitude;
+    }
+    public void setPlace_longitude (String place_longitude)
+    {
+        this.place_longitude = place_longitude;
+    }
+
+    public List<String> getPeriod_term ()
+    {
+        return period_term;
+    }
+    public void setPeriod_term (List<String> period_term)
+    {
+        this.period_term = period_term;
+    }
+
+    public List<String> getPeriod_label ()
+    {
+        return period_label;
+    }
+    public void setPeriod_label (List<String> period_label)
+    {
+        this.period_label = period_label;
+    }
+
+    public List<String> getPlace_term ()
+    {
+        return place_term;
+    }
+    public void setPlace_term (List<String> place_term)
+    {
+        this.place_term = place_term;
+    }
+
+    public List<String> getPlace_label ()
+    {
+        return place_label;
+    }
+    public void setPlace_label (List<String> place_label)
+    {
+        this.place_label = place_label;
+    }
+
+    public List<String> getConcept_term ()
+    {
+        return concept_term;
+    }
+    public void setConcept_term (List<String> concept_term)
+    {
+        this.concept_term = concept_term;
+    }
+
+    public List<String> getConcept_label ()
+    {
+        return concept_label;
+    }
+    public void setConcept_label (List<String> concept_label)
+    {
+        this.concept_label = concept_label;
+    }
+
+    public List<String> getIsPartOf()
+    {
+        return isPartOf;
+    }
+    public void setIsPartOf (List<String> isPartOf)
+    {
+        this.isPartOf = isPartOf;
     }
     
 }

@@ -30,6 +30,11 @@ public class EuropeanaConnection
     private HttpConnector http = new HttpConnector();
 
     
+    /**
+     * Create a new connection to the Europeana API.
+     * 
+     * @param apiKey    API Key provided by Europeana to access the API
+     */
     public EuropeanaConnection (String apiKey)
     {
         this.apiKey = apiKey;
@@ -39,6 +44,13 @@ public class EuropeanaConnection
     {
     }
     
+    /**
+     * Execute a query to Europeana, returning a maximum number of results.
+     * 
+     * @param search        Query to perform
+     * @param maxResults    Maximum number of result records
+     * @return      The results as a EuropeanaResults object
+     */
     public EuropeanaResults search (EuropeanaQuery search, long maxResults)
             throws IOException
     {
@@ -47,12 +59,19 @@ public class EuropeanaConnection
         while ((res.getItemCount() < maxResults) && (res.getItemCount() < res.getTotalResults())) {
             pag++;
             EuropeanaResults res2 = this.searchPage (search, pag);
-            res.acumular (res2);
+            res.acumulate (res2);
         }
         return res;
     }
 
     
+    /**
+     * Execute a query to Europeana and return one results page
+     * 
+     * @param search        Query to perform
+     * @param maxResults    Results page to return
+     * @return      The results as a EuropeanaResults object
+     */
     public EuropeanaResults searchPage (EuropeanaQuery search, long startPage)
             throws IOException
     {
@@ -66,6 +85,13 @@ public class EuropeanaConnection
     }
 
 
+    /**
+     * Execute a query to Europeana and return one results page as JSON
+     * 
+     * @param search        Query to perform
+     * @param maxResults    Results page to return
+     * @return      The results as a JSON string
+     */
     public String searchJsonPage (EuropeanaQuery search, long startPage)
             throws IOException
     {
@@ -116,12 +142,12 @@ public class EuropeanaConnection
         return jSON;
     }
 
+    
     /**
-     * Gets the result to call to Europeana API with the passed url.
+     * Gets additional information about an item.
      * 
      * @param item  An Europeana item, as returned by a search.
      * @return returns the XML content as String.
-     * @throws IOException if an error occurs.
      */
     public String getSRWRecordAsString (EuropeanaItem item)
             throws IOException
@@ -156,11 +182,18 @@ public class EuropeanaConnection
     }
 
     
+    /**
+     * Returns the Europeana API URI for JSON calls. 
+     */
     public String getEuropeanaUri ()
     {
         return europeanaUri;
     }
 
+    /**
+     * Modifies the Europeana API URI for JSON calls. The default value
+     * points to the 
+     */
     public void setEuropeanaUri (String europeanaUri)
     {
         this.europeanaUri = europeanaUri;

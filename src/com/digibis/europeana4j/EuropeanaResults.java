@@ -23,7 +23,7 @@ import com.google.gson.stream.JsonWriter;
  * to Europeana. It can be the result of multiple calls to the Europeana API
  * with the same query (using pagination of results). 
  * 
- * @author Andrés Viedma Peláez
+ * @author Andres Viedma Pelaez
  */
 public class EuropeanaResults
 {
@@ -39,79 +39,66 @@ public class EuropeanaResults
     {
     }
     
-    /**
-     * @return Devuelve el valor de link.
-     */
     public String getLink ()
     {
         return link;
     }
-    
-    /**
-     * @param link Nuevo valor para link.
-     */
     public void setLink (String link)
     {
         this.link = link;
     }
     
     /**
-     * @return Devuelve el valor de description.
+     * @return Returns the description of the query.
      */
     public String getDescription ()
     {
         return description;
     }
-    /**
-     * @param description Nuevo valor para description.
-     */
     public void setDescription (String description)
     {
         this.description = description;
     }
+    
     /**
-     * @return Devuelve el valor de totalResults.
+     * @return Returns the total number of results of the query.
      */
     public long getTotalResults ()
     {
         return totalResults;
     }
-    /**
-     * @param totalResults Nuevo valor para totalResults.
-     */
     public void setTotalResults (long totalResults)
     {
         this.totalResults = totalResults;
     }
+    
     /**
-     * @return Devuelve el valor de startIndex.
+     * @return Returns the start page index of these results.
      */
     public long getStartIndex ()
     {
         return startIndex;
     }
-    /**
-     * @param startIndex Nuevo valor para startIndex.
-     */
     public void setStartIndex (long startIndex)
     {
         this.startIndex = startIndex;
     }
+    
     /**
-     * @return Devuelve el valor de itemsPerPage.
+     * @return Returns the number of items per page.
      */
     public long getItemsPerPage ()
     {
         return itemsPerPage;
     }
-    /**
-     * @param itemsPerPage Nuevo valor para itemsPerPage.
-     */
     public void setItemsPerPage (long itemsPerPage)
     {
         this.itemsPerPage = itemsPerPage;
     }
     
+    /**
+     * Adds an item to the results.
+     */
     public void addItem (EuropeanaItem item)
     {
         this.items.add (item);
@@ -123,6 +110,9 @@ public class EuropeanaResults
         this.items.addAll (_items);
     }
     
+    /**
+     * Returns a list of EuropeanaItem objects with all the stored results.
+     */
     public List<EuropeanaItem> getAllItems()
     {
         if (this.items == null)
@@ -131,12 +121,18 @@ public class EuropeanaResults
             return Collections.unmodifiableList (this.items);
     }
     
+    /**
+     * Returns the number of results provided in this results object.
+     */
     public long getItemCount()
     {
         return (this.items == null? 0 : this.items.size());
     }
     
-    public void acumular (EuropeanaResults res2)
+    /**
+     * Acumulates the provided results in this object.
+     */
+    public void acumulate (EuropeanaResults res2)
     {
         this.items.addAll (res2.items);
     }
