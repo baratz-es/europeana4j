@@ -40,7 +40,7 @@ public class EuropeanaItem
     private String type;
     private String provider;
     private String dataProvider;
-    private String rights;
+    private List<String> rights;
     
     // enrichment:
     private String period_begin;
@@ -398,11 +398,11 @@ public class EuropeanaItem
         this.dataProvider = dataProvider;
     }
 
-    public String getRights ()
+    public List<String> getRights ()
     {
         return rights;
     }
-    public void setRights (String rights)
+    public void setRights (List<String> rights)
     {
         this.rights = rights;
     }

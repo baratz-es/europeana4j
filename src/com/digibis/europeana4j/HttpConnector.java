@@ -19,7 +19,7 @@ import org.apache.commons.httpclient.params.HttpMethodParams;
 /**
  * A HttpConnector is a class encapsulating simple HTTP access.
  * 
- * @author Andres Viedma Peláez
+ * @author Andres Viedma Pelï¿½ez
  */
 public class HttpConnector
 {
@@ -125,11 +125,11 @@ public class HttpConnector
         if (this.httpClient == null) {
             HttpClient client = new HttpClient();
             
-            //Se configura el número de reintentos
+            //Se configura el nï¿½mero de reintentos
             client.getParams().setParameter(HttpMethodParams.RETRY_HANDLER, 
                     new DefaultHttpMethodRetryHandler(reintentosConexion, false));
             
-            //Se comprueban las propiedades proxy del sistema. Si están rellenas, se rellena
+            //Se comprueban las propiedades proxy del sistema. Si estï¿½n rellenas, se rellena
             String proxyHost = System.getProperty ("http.proxyHost");
             if ((proxyHost != null) && (proxyHost.length() > 0)){
                 String proxyPortSrt = System.getProperty ("http.proxyPort");
@@ -139,8 +139,8 @@ public class HttpConnector
                 client.getHostConfiguration().setProxy (proxyHost, proxyPort);                        
             }
     
-            //Se configura el timeout de la conexion. Primero se intenta asignar los parámetros
-            //pasados. Si están vacíos, se pone el parámetro por defecto
+            //Se configura el timeout de la conexion. Primero se intenta asignar los parï¿½metros
+            //pasados. Si estï¿½n vacï¿½os, se pone el parï¿½metro por defecto
             boolean bTimeout = false;
             String connectTimeOut = System.getProperty ("sun.net.client.defaultConnectTimeout");
             if ((connectTimeOut != null) && (connectTimeOut.length() > 0)){
