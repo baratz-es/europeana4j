@@ -25,6 +25,14 @@ public class EuropeanaQuery {
 	private String type;
 	private String country;
 	private String language;
+        
+        public static class TYPE {
+            public static final String TEXT = "TEXT";
+            public static final String VIDEO = "VIDEO";
+            public static final String SOUND = "SOUND";
+            public static final String IMAGE = "IMAGE";
+            public static final String _3D = "3D";
+        }
 
 	/**
 	 * Creates an empry query.
@@ -34,7 +42,9 @@ public class EuropeanaQuery {
 
 	/**
 	 * Creates a query with a query string.
-	 */
+         * 
+         * @param query 
+         */
 	public EuropeanaQuery(String query) {
 		this.wholeSubQuery = query;
 	}
@@ -42,9 +52,11 @@ public class EuropeanaQuery {
 	/**
 	 * Restricts by a subquery (a whole subquery with operators and fields is
 	 * allowed)
-	 */
-	public void setWholeSubQuery(String cadenaLibre) {
-		this.wholeSubQuery = cadenaLibre;
+         * 
+         * @param wholeSubQuery 
+         */
+	public void setWholeSubQuery(String wholeSubQuery) {
+		this.wholeSubQuery = wholeSubQuery;
 	}
 
 	public String getWholeSubQuery() {
@@ -53,9 +65,11 @@ public class EuropeanaQuery {
 
 	/**
 	 * Restricts by general terms, to be searched in every field.
-	 */
-	public void setGeneralTerms(String terminosTodosCampos) {
-		this.generalTerms = terminosTodosCampos;
+         * 
+         * @param generalTerms 
+         */
+	public void setGeneralTerms(String generalTerms) {
+		this.generalTerms = generalTerms;
 	}
 
 	public String getGeneralTerms() {
@@ -64,7 +78,9 @@ public class EuropeanaQuery {
 
 	/**
 	 * Restricts by provider.
-	 */
+         * 
+         * @param provider 
+         */
 	public void setProvider(String provider) {
 		this.provider = provider;
 	}
@@ -75,7 +91,9 @@ public class EuropeanaQuery {
 
 	/**
 	 * Restricts by data provider.
-	 */
+         * 
+         * @param dataProvider 
+         */
 	public void setDataProvider(String dataProvider) {
 		this.dataProvider = dataProvider;
 	}
@@ -86,7 +104,9 @@ public class EuropeanaQuery {
 
 	/**
 	 * Restricts by creator.
-	 */
+         * 
+         * @param creator 
+         */
 	public void setCreator(String creator) {
 		this.creator = creator;
 	}
@@ -97,7 +117,9 @@ public class EuropeanaQuery {
 
 	/**
 	 * Restricts by title.
-	 */
+         * 
+         * @param title 
+         */
 	public void setTitle(String title) {
 		this.title = title;
 	}
@@ -108,7 +130,9 @@ public class EuropeanaQuery {
 
 	/**
 	 * Restricts by date.
-	 */
+         * 
+         * @param date 
+         */
 	public void setDate(String date) {
 		this.date = date;
 	}
@@ -119,7 +143,9 @@ public class EuropeanaQuery {
 
 	/**
 	 * Restricts by subject.
-	 */
+         * 
+         * @param subject 
+         */
 	public void setSubject(String subject) {
 		this.subject = subject;
 	}
@@ -130,7 +156,9 @@ public class EuropeanaQuery {
 
 	/**
 	 * Restricts by type.
-	 */
+         * 
+         * @param type 
+         */
 	public void setType(String type) {
 		this.type = type;
 	}
@@ -141,7 +169,9 @@ public class EuropeanaQuery {
 
 	/**
 	 * Restricts by provider country.
-	 */
+         * 
+         * @param country 
+         */
 	public void setCountry(String country) {
 		this.country = country;
 	}
@@ -152,7 +182,9 @@ public class EuropeanaQuery {
 
 	/**
 	 * Restricts by provider language.
-	 */
+         * 
+         * @param language 
+         */
 	public void setLanguage(String language) {
 		this.language = language;
 	}
@@ -163,7 +195,9 @@ public class EuropeanaQuery {
 
 	/**
 	 * Returns the Europeana query string.
-	 */
+         * 
+         * @return 
+         */
 	public String getQueryString() {
 		StringBuffer buf = new StringBuffer();
 
@@ -227,7 +261,9 @@ public class EuropeanaQuery {
 
 	/**
 	 * Restricts by provider negatively (not this provider).
-	 */
+         * 
+         * @param notProvider 
+         */
 	public void setNotProvider(String notProvider) {
 		this.notProvider = notProvider;
 	}
@@ -238,7 +274,9 @@ public class EuropeanaQuery {
 
 	/**
 	 * Restricts by data provider negatively (not this data provider).
-	 */
+         * 
+         * @param notDataProvider 
+         */
 	public void setNotDataProvider(String notDataProvider) {
 		this.notDataProvider = notDataProvider;
 	}

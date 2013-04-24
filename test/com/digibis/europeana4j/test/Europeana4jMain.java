@@ -26,7 +26,7 @@ public class Europeana4jMain {
             // busq.setWholeSubQuery
             // ("Interior of the mausoleum of Itimad-al-Daula, Agra 1800");
             busq.setCreator("picasso");
-            busq.setType("IMAGE");
+            busq.setType(EuropeanaQuery.TYPE.IMAGE);
             busq.setNotProvider("Hispana");
             EuropeanaConnection europeana = new EuropeanaConnection(apiKey);
             EuropeanaResults res = europeana.search(busq, 1);
