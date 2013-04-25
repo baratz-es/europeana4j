@@ -4,14 +4,13 @@
  */
 package com.digibis.europeana4j;
 
-import com.digibis.europeana4j.adv.EuropeanaComplexQuery;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.StringReader;
-import java.net.URLEncoder;
 import java.util.logging.Logger;
 
 import com.google.gson.Gson;
+import java.util.logging.Level;
 
 /**
  * The EuropeanaConnection class is the main access point to the Europeana API,
@@ -21,9 +20,12 @@ import com.google.gson.Gson;
  */
 public class EuropeanaConnection {
 
-    private Logger log = Logger.getLogger(EuropeanaConnection.class.getName());
+    private static final Logger log = Logger.getLogger(EuropeanaConnection.class.getName());
     private String apiKey;
-    private String europeanaUri = "http://api.europeana.eu/api/opensearch.json";
+    //v1 uri
+    //private String europeanaUri = "http://api.europeana.eu/api/opensearch.json";
+    //v2 uri
+    private String europeanaUri = "http://www.europeana.eu/api/v2/search.json";
     private HttpConnector http = new HttpConnector();
 
     /**
@@ -47,7 +49,31 @@ public class EuropeanaConnection {
      * @throws IOException
      */
     public EuropeanaResults search(EuropeanaQueryInterface search, long offset) throws IOException {
-        EuropeanaResults res = this.searchPage(search, offset);
+        String json = this.searchJsonPage(search, 12, offset);
+
+        // Load results object from JSON
+        Gson gson = new Gson();
+        EuropeanaResults res = gson.fromJson(json, EuropeanaResults.class);
+
+        return res;
+    }
+    
+    /**
+     * Execute a query to Europeana returning a limited set of results
+     * 
+     * @param search
+     * @param limit
+     * @param offset
+     * @return
+     * @throws IOException 
+     */
+    public EuropeanaResults search(EuropeanaQueryInterface search, long limit, long offset) throws IOException {
+        String json = this.searchJsonPage(search, limit, offset);
+
+        // Load results object from JSON
+        Gson gson = new Gson();
+        EuropeanaResults res = gson.fromJson(json, EuropeanaResults.class);
+
         return res;
     }
     
@@ -59,47 +85,31 @@ public class EuropeanaConnection {
      * @throws IOException 
      */
    public EuropeanaResults search(EuropeanaQueryInterface search) throws IOException {
-       EuropeanaResults results = search(search, 1);
+       EuropeanaResults results = search(search, EuropeanaQuery.DEFAULT_OFFSET);
         return results;
-    }
-
-    /**
-     * Execute a query to Europeana and return one results page
-     *
-     * @param search
-     * @param offset
-     * @return The results as a EuropeanaResults object
-     */
-    public EuropeanaResults searchPage(EuropeanaQueryInterface search, long offset) throws IOException {
-        String json = this.searchJsonPage(search, offset);
-
-        // Load results object from JSON
-        Gson gson = new Gson();
-        EuropeanaResults res = gson.fromJson(json, EuropeanaResults.class);
-
-        return res;
     }
 
     /**
      * Execute a query to Europeana and return one results page as JSON
      *
      * @param search
+     * @param limit 
      * @param offset
      * @return The results as a JSON string
      * @throws IOException
      */
-    public String searchJsonPage(EuropeanaQueryInterface search, long offset) throws IOException {
+    public String searchJsonPage(EuropeanaQueryInterface search, long limit, long offset) throws IOException {
         String cadenaBusq = search.getSearchTerms();
 //		String url = this.europeanaUri + "?searchTerms="
 //				+ URLEncoder.encode(cadenaBusq, "UTF-8");
 //		url += "&startPage=" + startPage;
 //		url += "&wskey=" + this.getApiKey();
-        String url = search.getQueryUrl(this, offset);
+        String url = search.getQueryUrl(this, limit, offset);
         // Execute Europeana API request
         String jSON = this.getJSONResult(url);
 
         // Workaround to Bug in Europeana JSON response: quotes not escaped
-        StringBuffer buf = new StringBuffer();
+        StringBuilder buf = new StringBuilder();
         BufferedReader inJson = new BufferedReader(new StringReader(jSON));
         String jsonLine = inJson.readLine();
         while (jsonLine != null) {
@@ -119,7 +129,7 @@ public class EuropeanaConnection {
 
                 buf.append(jsonLine.substring(0, iSep));
                 buf.append("\": \"");
-                int iLastQuote = jsonLine.lastIndexOf("\"");
+                int iLastQuote = jsonLine.lastIndexOf('"');
                 String fieldValue = jsonLine.substring(iSep + 4, iLastQuote);
                 if (fieldValue.contains("\"") && !fieldValue.contains("\\\"")) {
                     fieldValue = fieldValue.replace("\"", "\\\"");
@@ -162,7 +172,7 @@ public class EuropeanaConnection {
                 }
 
                 // Call the url
-                log.fine("Call to Europeana API: " + url);
+                log.log(Level.FINE, "Call to Europeana API: {0}", url);
                 res = http.getURLContent(url);
             }
         }
@@ -171,7 +181,7 @@ public class EuropeanaConnection {
     }
 
     private String getJSONResult(String url) throws IOException {
-        log.fine("Call to Europeana API: " + url);
+        log.log(Level.FINE, "Call to Europeana API: {0}", url);
         String res = http.getURLContent(url);
         return res;
     }

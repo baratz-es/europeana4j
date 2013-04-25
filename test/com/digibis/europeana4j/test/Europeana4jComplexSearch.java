@@ -36,14 +36,14 @@ public class Europeana4jComplexSearch {
             EuropeanaSearchTerm stComplex = new EuropeanaSearchTerm(EuropeanaFields.TITLE, opSimple);
             //System.out.println(stComplex.toString());
             stComplex.addSearchTerm(EuropeanaOperators.OR, stSimple);
-            System.out.println(stComplex.toString());
+            //System.out.println(stComplex.toString());
             stComplex = new EuropeanaSearchTerm(stComplex);
-            System.out.println(stComplex.toString());
+            //System.out.println(stComplex.toString());
             EuropeanaComplexQuery europeanaQuery = new EuropeanaComplexQuery(stComplex);
             EuropeanaConnection europeanaConnection = new EuropeanaConnection(apiKey);
             System.out.println("Query: " + europeanaQuery.getSearchTerms());
             System.out.println("Query url: " + europeanaQuery.getQueryUrl(europeanaConnection));
-            EuropeanaResults res = europeanaConnection.search(europeanaQuery, 1);
+            EuropeanaResults res = europeanaConnection.search(europeanaQuery, 20, 0);
             System.out.println("Results: " + res.getItemCount() + " / " + res.getTotalResults());
             if (res.getItemCount() > 0) {
                 List<EuropeanaItem> items = res.getAllItems();

@@ -1,6 +1,7 @@
 package com.digibis.europeana4j.adv;
 
 import com.digibis.europeana4j.EuropeanaConnection;
+import com.digibis.europeana4j.EuropeanaQuery;
 import com.digibis.europeana4j.EuropeanaQueryInterface;
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
@@ -27,30 +28,24 @@ public class EuropeanaComplexQuery implements EuropeanaQueryInterface {
         return sreachTerms.toString();
     }
 
-    /**
-     * Returns the full Europeana query url
-     * 
-     * @param connection
-     * @return
-     * @throws UnsupportedEncodingException 
-     */
     public String getQueryUrl(EuropeanaConnection connection) throws UnsupportedEncodingException {
-        return getQueryUrl(connection, 1);
+        return getQueryUrl(connection, EuropeanaQuery.DEFAULT_OFFSET);
     }
 
-    /**
-     * Returns the full Europeana query url
-     * 
-     * @param connection
-     * @param offset
-     * @return
-     * @throws UnsupportedEncodingException 
-     */
     public String getQueryUrl(EuropeanaConnection connection, long offset) throws UnsupportedEncodingException {
-        String terms = this.sreachTerms.toString();
+        return getQueryUrl(connection, 12, offset);
+    }
+
+    public String getQueryUrl(EuropeanaConnection connection, long limit, long offset) throws UnsupportedEncodingException {
+        String seachTerms = this.sreachTerms.toString();
         StringBuilder url = new StringBuilder();
-        url.append(connection.getEuropeanaUri()).append("?searchTerms=").append(URLEncoder.encode(terms, "UTF-8"));
-        url.append("&startPage=").append(offset);
+        url.append(connection.getEuropeanaUri()).append("?query=").append(URLEncoder.encode(seachTerms, "UTF-8"));
+        url.append("&rows=").append(limit);
+        //given the fact that normal programmers use 0 as default offset, we make a check
+        if (offset<=0) {
+            offset = 1;
+        }
+        url.append("&start=").append(offset);
         url.append("&wskey=").append(connection.getApiKey());
         //System.err.println(url);
         return url.toString();

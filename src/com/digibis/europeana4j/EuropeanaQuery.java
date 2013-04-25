@@ -37,6 +37,8 @@ public class EuropeanaQuery implements EuropeanaQueryInterface {
         public static final String IMAGE = "IMAGE";
         public static final String _3D = "3D";
     }
+    
+    public static final long DEFAULT_OFFSET = 1;
 
     /**
      * Creates an empry query
@@ -208,11 +210,7 @@ public class EuropeanaQuery implements EuropeanaQueryInterface {
         return getSearchTerms();
     }
 
-    /**
-     * Returns the Europeana search terms query string
-     *
-     * @return the searchTerms argument of the url
-     */
+    
     public String getSearchTerms() {
         StringBuffer buf = new StringBuffer();
 
@@ -235,29 +233,20 @@ public class EuropeanaQuery implements EuropeanaQueryInterface {
         return buf.toString();
     }
 
-    /**
-     * Returns the full Europeana query url
-     *
-     * @param connection
-     * @return 
-     * @throws UnsupportedEncodingException
-     */
     public String getQueryUrl(EuropeanaConnection connection) throws UnsupportedEncodingException {
-        return getQueryUrl(connection, 1);
+        return getQueryUrl(connection, DEFAULT_OFFSET);
     }
 
-    /**
-     * Returns the Europeana query url
-     *
-     * @param connection
-     * @param offset 
-     * @return
-     * @throws UnsupportedEncodingException
-     */
     public String getQueryUrl(EuropeanaConnection connection, long offset) throws UnsupportedEncodingException {
-        String cadenaBusq = getSearchTerms();
+        return getQueryUrl(connection, 12, offset);
+    }
+    
+    public String getQueryUrl(EuropeanaConnection connection, long limit, long offset) throws UnsupportedEncodingException {
+        String searchTerms = getSearchTerms();
+        connection.setEuropeanaUri("http://api.europeana.eu/api/opensearch.json");
         StringBuilder url = new StringBuilder();
-        url.append(connection.getEuropeanaUri()).append("?searchTerms=").append(URLEncoder.encode(cadenaBusq, "UTF-8"));
+        url.append(connection.getEuropeanaUri()).append("?searchTerms=").append(URLEncoder.encode(searchTerms, "UTF-8"));
+        url.append("&rows=").append(limit);
         url.append("&startPage=").append(offset);
         url.append("&wskey=").append(connection.getApiKey());
         return url.toString();
