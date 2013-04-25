@@ -45,8 +45,8 @@ public class EuropeanaItem
     // enrichment:
     private String period_begin;
     private String period_end;
-    private String place_latitude;
-    private String place_longitude;
+    private List<String> place_latitude;
+    private List<String> place_longitude;
     private List<String> period_term;
     private List<String> period_label;
     private List<String> place_term;
@@ -425,20 +425,20 @@ public class EuropeanaItem
         this.period_end = period_end;
     }
 
-    public String getPlace_latitude ()
+    public List<String> getPlace_latitude ()
     {
         return place_latitude;
     }
-    public void setPlace_latitude (String place_latitude)
+    public void setPlace_latitude (List<String> place_latitude)
     {
         this.place_latitude = place_latitude;
     }
 
-    public String getPlace_longitude ()
+    public List<String> getPlace_longitude ()
     {
         return place_longitude;
     }
-    public void setPlace_longitude (String place_longitude)
+    public void setPlace_longitude (List<String> place_longitude)
     {
         this.place_longitude = place_longitude;
     }

@@ -2,7 +2,6 @@
  * EuropeanaResults.java - europeana4j
  * (C) 2011 Digibis S.L.
  */
-
 package com.digibis.europeana4j;
 
 import java.io.IOException;
@@ -17,161 +16,151 @@ import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import com.google.gson.stream.JsonWriter;
 
-
 /**
- * A EuropeanaResults is an object encapsulating the results of a query
- * to Europeana. It can be the result of multiple calls to the Europeana API
- * with the same query (using pagination of results). 
- * 
+ * A EuropeanaResults is an object encapsulating the results of a query to
+ * Europeana. It can be the result of multiple calls to the Europeana API with
+ * the same query (using pagination of results).
+ *
  * @author Andres Viedma Pelaez
  */
-public class EuropeanaResults
-{
+public class EuropeanaResults {
+
     private String link;
     private String description;
     private long totalResults;
     private long startIndex;
     private long itemsPerPage;
     private List<EuropeanaItem> items = new ArrayList<EuropeanaItem>();
-    
 
-    public EuropeanaResults ()
-    {
+    public EuropeanaResults() {
     }
-    
-    public String getLink ()
-    {
+
+    public String getLink() {
         return link;
     }
-    public void setLink (String link)
-    {
+
+    public void setLink(String link) {
         this.link = link;
     }
-    
+
     /**
-     * @return Returns the description of the query.
+     * @return Returns the description of the query
      */
-    public String getDescription ()
-    {
+    public String getDescription() {
         return description;
     }
-    public void setDescription (String description)
-    {
+
+    public void setDescription(String description) {
         this.description = description;
     }
-    
+
     /**
-     * @return Returns the total number of results of the query.
+     * @return Returns the total number of results of the query
      */
-    public long getTotalResults ()
-    {
+    public long getTotalResults() {
         return totalResults;
     }
-    public void setTotalResults (long totalResults)
-    {
+
+    public void setTotalResults(long totalResults) {
         this.totalResults = totalResults;
     }
-    
+
     /**
-     * @return Returns the start page index of these results.
+     * @return Returns the start page index of these results
      */
-    public long getStartIndex ()
-    {
+    public long getStartIndex() {
         return startIndex;
     }
-    public void setStartIndex (long startIndex)
-    {
+
+    public void setStartIndex(long startIndex) {
         this.startIndex = startIndex;
     }
-    
+
     /**
-     * @return Returns the number of items per page.
+     * @return Returns the number of items per page
      */
-    public long getItemsPerPage ()
-    {
+    public long getItemsPerPage() {
         return itemsPerPage;
     }
-    public void setItemsPerPage (long itemsPerPage)
-    {
+
+    public void setItemsPerPage(long itemsPerPage) {
         this.itemsPerPage = itemsPerPage;
     }
-    
+
     /**
      * Adds an item to the results.
+     * @param item 
      */
-    public void addItem (EuropeanaItem item)
-    {
-        this.items.add (item);
+    public void addItem(EuropeanaItem item) {
+        this.items.add(item);
     }
-    
-    public void setItems (List<EuropeanaItem> _items)
-    {
+
+    public void setItems(List<EuropeanaItem> _items) {
         this.items.clear();
-        this.items.addAll (_items);
+        this.items.addAll(_items);
     }
-    
+
     /**
-     * Returns a list of EuropeanaItem objects with all the stored results.
+     * Returns a list of EuropeanaItem objects with all the stored results
+     * @return 
      */
-    public List<EuropeanaItem> getAllItems()
-    {
-        if (this.items == null)
+    public List<EuropeanaItem> getAllItems() {
+        if (this.items == null) {
             return Collections.emptyList();
-        else
-            return Collections.unmodifiableList (this.items);
+        } else {
+            return Collections.unmodifiableList(this.items);
+        }
     }
-    
+
     /**
-     * Returns the number of results provided in this results object.
+     * Returns the number of results provided in this results object
+     * @return 
      */
-    public long getItemCount()
-    {
-        return (this.items == null? 0 : this.items.size());
+    public long getItemCount() {
+        return (this.items == null ? 0 : this.items.size());
     }
-    
+
     /**
-     * Acumulates the provided results in this object.
+     * Acumulates the provided results in this object
+     * @param res2 
      */
-    public void acumulate (EuropeanaResults res2)
-    {
-        this.items.addAll (res2.items);
+    public void acumulate(EuropeanaResults res2) {
+        boolean changed = this.items.addAll(res2.items);
     }
-    
-    public String toJSON()
-    {
+
+    public String toJSON() {
         Gson gson = new Gson();
-        return gson.toJson (this);
+        return gson.toJson(this);
     }
-    public void toJSON (Writer out)
-            throws IOException
-    {
+
+    public void toJSON(Writer out) throws IOException {
         Gson gson = new Gson();
-        JsonWriter out2 = new JsonWriter (out);
-        gson.toJson (this, EuropeanaResults.class, out2);
+        JsonWriter out2 = new JsonWriter(out);
+        gson.toJson(this, EuropeanaResults.class, out2);
         out2.flush();
     }
-    
-    public static EuropeanaResults loadJSON (String json)
-    {
+
+    public static EuropeanaResults loadJSON(String json) {
         Gson gson = new Gson();
-        return (EuropeanaResults) gson.fromJson (json, EuropeanaResults.class);
+        return gson.fromJson(json, EuropeanaResults.class);
     }
-    public static EuropeanaResults loadJSON (Reader json)
-    {
+
+    public static EuropeanaResults loadJSON(Reader json) {
         Gson gson = new Gson();
-        return (EuropeanaResults) gson.fromJson (json, EuropeanaResults.class);
+        return gson.fromJson(json, EuropeanaResults.class);
     }
-    public static List<EuropeanaResults> loadJSONList (String json)
-    {
+
+    public static List<EuropeanaResults> loadJSONList(String json) {
         Gson gson = new Gson();
-        Type collectionType = new TypeToken<List<EuropeanaResults>>(){}.getType();
-        return gson.fromJson (json, collectionType);
+        Type collectionType = new TypeToken<List<EuropeanaResults>>() {
+        }.getType();
+        return gson.fromJson(json, collectionType);
     }
-    public static List<EuropeanaResults> loadJSONList (Reader json)
-    {
+
+    public static List<EuropeanaResults> loadJSONList(Reader json) {
         Gson gson = new Gson();
-        Type collectionType = new TypeToken<List<EuropeanaResults>>(){}.getType();
-        return gson.fromJson (json, collectionType);
+        Type collectionType = new TypeToken<List<EuropeanaResults>>() {
+        }.getType();
+        return gson.fromJson(json, collectionType);
     }
-    
 }

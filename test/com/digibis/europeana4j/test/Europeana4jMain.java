@@ -22,14 +22,16 @@ public class Europeana4jMain {
 
             String apiKey = "";
 
-            EuropeanaQuery busq = new EuropeanaQuery();
+            EuropeanaQuery europeanaQuery = new EuropeanaQuery();
             // busq.setWholeSubQuery
             // ("Interior of the mausoleum of Itimad-al-Daula, Agra 1800");
-            busq.setCreator("picasso");
-            busq.setType(EuropeanaQuery.TYPE.IMAGE);
-            busq.setNotProvider("Hispana");
-            EuropeanaConnection europeana = new EuropeanaConnection(apiKey);
-            EuropeanaResults res = europeana.search(busq, 1);
+            europeanaQuery.setCreator("picasso");
+            europeanaQuery.setType(EuropeanaQuery.TYPE.IMAGE);
+            europeanaQuery.setNotProvider("Hispana");
+            EuropeanaConnection europeanaConnection = new EuropeanaConnection(apiKey);
+            EuropeanaResults res = europeanaConnection.search(europeanaQuery, 1);
+            System.out.println("Query: " + europeanaQuery.getSearchTerms());
+            System.out.println("Query url: " + europeanaQuery.getQueryUrl(europeanaConnection));
             System.out.println("Results: " + res.getItemCount() + " / " + res.getTotalResults());
             if (res.getItemCount() > 0) {
                 List<EuropeanaItem> items = res.getAllItems();
