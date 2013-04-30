@@ -37,9 +37,12 @@ public class Europeana4jComplexSearch {
             //System.out.println(stComplex.toString());
             stComplex.addSearchTerm(EuropeanaOperators.OR, stSimple);
             //System.out.println(stComplex.toString());
-            stComplex = new EuropeanaSearchTerm(stComplex);
-            //System.out.println(stComplex.toString());
+            
+            //OR A QUICK AND SIMPLE SEARCH:
+            //stComplex = new EuropeanaSearchTerm(EuropeanaFields.CREATOR, "eminescu");
             EuropeanaComplexQuery europeanaQuery = new EuropeanaComplexQuery(stComplex);
+            //set query type
+            europeanaQuery.setType(EuropeanaComplexQuery.TYPE.TEXT);
             EuropeanaConnection europeanaConnection = new EuropeanaConnection(apiKey);
             System.out.println("Query: " + europeanaQuery.getSearchTerms());
             System.out.println("Query url: " + europeanaQuery.getQueryUrl(europeanaConnection));
@@ -54,15 +57,19 @@ public class Europeana4jComplexSearch {
                     System.out.println("Title: " + item.getTitle());
                     System.out.println("Europeana URL: " + item.getObjectURL());
                     System.out.println("Type: " + item.getType());
-                    System.out.println("Creator: " + item.getCreator());
+                    System.out.println("Creator: " + item.getDcCreator());
                     System.out.println("Thumbnail: " + item.getBestThumbnail());
-                    System.out.println("Data provider: "
-                            + item.getDataProvider());
+                    System.out.println("Data provider: "+ item.getDataProvider());
+                    System.out.println("Id: "+ item.getId());
+                    System.out.println("Guid: "+ item.getGuid());
+                    System.out.println("Guid: "+ europeanaConnection.getRecordGuid(item.getId()));
                 }
             }
             System.out.println();
             long t = System.currentTimeMillis() - ms0;
             System.out.println("*** OK!: " + (t / 1000d) + " seg.");
+            //DISPLAYING A RECORD GIVEN A KNOWN GUID:
+            //System.out.println(europeanaConnection.getSRWRecordAsString("http://www.europeana.eu/portal/record/9200169/3529381C3931F733CC59B704A0CAC7BBE8CCE280.html?utm_source=api&amp;utm_medium=api&amp;utm_campaign=QSRSVIYXYK%3c"));
         } catch (Exception e) {
             e.printStackTrace();
         }

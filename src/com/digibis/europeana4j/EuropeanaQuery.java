@@ -4,6 +4,7 @@
  */
 package com.digibis.europeana4j;
 
+import com.digibis.europeana4j.adv.EuropeanaComplexQuery;
 import com.digibis.europeana4j.adv.EuropeanaSearchTerm;
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
@@ -28,17 +29,6 @@ public class EuropeanaQuery implements EuropeanaQueryInterface {
     private String type;
     private String country;
     private String language;
-
-    public static class TYPE {
-
-        public static final String TEXT = "TEXT";
-        public static final String VIDEO = "VIDEO";
-        public static final String SOUND = "SOUND";
-        public static final String IMAGE = "IMAGE";
-        public static final String _3D = "3D";
-    }
-    
-    public static final long DEFAULT_OFFSET = 1;
 
     /**
      * Creates an empry query
@@ -234,7 +224,7 @@ public class EuropeanaQuery implements EuropeanaQueryInterface {
     }
 
     public String getQueryUrl(EuropeanaConnection connection) throws UnsupportedEncodingException {
-        return getQueryUrl(connection, DEFAULT_OFFSET);
+        return getQueryUrl(connection, EuropeanaComplexQuery.DEFAULT_OFFSET);
     }
 
     public String getQueryUrl(EuropeanaConnection connection, long offset) throws UnsupportedEncodingException {

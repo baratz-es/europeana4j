@@ -30,6 +30,7 @@ public class EuropeanaSearchTerm extends EuropeanaOperand {
     
     /**
      * Constructs a simple EuropeanaSearchTerm
+     * 
      * @param europeanaField
      * @param operand 
      */
@@ -39,6 +40,22 @@ public class EuropeanaSearchTerm extends EuropeanaOperand {
         super.operator = null;
         this.field = europeanaField;
     }
+    
+    /**
+     * Search term to search for in europeanaField
+     * 
+     * @param europeanaField
+     * @param searchTerm 
+     */
+    public EuropeanaSearchTerm(String europeanaField, String searchTerm) {
+        super(searchTerm);
+        //EuropeanaOperand op = new EuropeanaOperand(searchterm);
+        //super(operand);
+        //given the fact that is the only operator, it should not be involved in complex operations, so, should be null
+        super.operator = null;
+        this.field = europeanaField;
+    }
+
 
     /**
      * @param searchTerm 
@@ -91,6 +108,7 @@ public class EuropeanaSearchTerm extends EuropeanaOperand {
     
     /**
      * Used to void some problems where the logical condition appeared before the first term
+     * 
      * @param firstOne
      * @return 
      */

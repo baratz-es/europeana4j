@@ -18,7 +18,7 @@ import java.util.logging.Logger;
  * A ThumbnailsAccesor is a tool that makes easier the handling of
  * thumbnails of the Europeana items.
  * 
- * @author Andrés Viedma Peláez
+ * @author Andres Viedma
  */
 public class ThumbnailsAccessor
 {

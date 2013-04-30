@@ -44,4 +44,8 @@ public interface EuropeanaQueryInterface {
      * @throws UnsupportedEncodingException 
      */
     public String getQueryUrl(EuropeanaConnection connection, long limit, long offset) throws UnsupportedEncodingException;
+    
+    public String getType();
+
+    public void setType(String type);
 }

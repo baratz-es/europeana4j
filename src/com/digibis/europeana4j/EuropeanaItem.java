@@ -4,6 +4,7 @@
  */
 package com.digibis.europeana4j;
 
+import com.digibis.europeana4j.adv.EuropeanaComplexQuery;
 import java.io.IOException;
 import java.io.Reader;
 import java.io.UnsupportedEncodingException;
@@ -70,7 +71,7 @@ public class EuropeanaItem {
      * @return 
      */
     public boolean isText() {
-        return EuropeanaQuery.TYPE.TEXT.equals(this.type);
+        return EuropeanaComplexQuery.TYPE.TEXT.equals(this.type);
     }
 
     /**
@@ -78,7 +79,7 @@ public class EuropeanaItem {
      * @return 
      */
     public boolean isImage() {
-        return EuropeanaQuery.TYPE.IMAGE.equals(this.type);
+        return EuropeanaComplexQuery.TYPE.IMAGE.equals(this.type);
     }
 
     /**
@@ -86,7 +87,7 @@ public class EuropeanaItem {
      * @return 
      */
     public boolean isSound() {
-        return EuropeanaQuery.TYPE.SOUND.equals(this.type);
+        return EuropeanaComplexQuery.TYPE.SOUND.equals(this.type);
     }
 
     /**
@@ -94,7 +95,7 @@ public class EuropeanaItem {
      * @return 
      */
     public boolean isVideo() {
-        return EuropeanaQuery.TYPE.VIDEO.equals(this.type);
+        return EuropeanaComplexQuery.TYPE.VIDEO.equals(this.type);
     }
     
     /**
@@ -102,7 +103,7 @@ public class EuropeanaItem {
      * @return 
      */
     public boolean is3D() {
-        return EuropeanaQuery.TYPE._3D.equals(this.type);
+        return EuropeanaComplexQuery.TYPE._3D.equals(this.type);
     }
 
     /**
@@ -244,11 +245,20 @@ public class EuropeanaItem {
      * @return 
      */
     public String getSRWURL() {
-        int idx = this.guid.lastIndexOf('.');
+        return getSRWURL(this.guid);
+    }
+    
+    /**
+     * Returns the URL of the digital object in Europeana in SRW format. This
+     * URL provides additional information of the item, not present in europeana String.
+     * @return 
+     */
+    protected static String getSRWURL(String europeanaGuid) {
+        int idx = europeanaGuid.lastIndexOf('.');
         if (idx != -1) {
-            return this.guid.substring(0, idx) + ".srw";
+            return europeanaGuid.substring(0, idx) + ".srw";
         } else {
-            return this.guid + ".srw";
+            return europeanaGuid + ".srw";
         }
     }
 

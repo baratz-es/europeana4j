@@ -34,7 +34,7 @@
 		<jar destfile="${home}/build/europeana4j.jar"
 			basedir="${classes}"
 		/>
-		
+                
 		<mkdir dir="${installdir}/javadoc"/>
 		<javadoc sourcepath="${src}"
 				 destdir="${installdir}/javadoc"

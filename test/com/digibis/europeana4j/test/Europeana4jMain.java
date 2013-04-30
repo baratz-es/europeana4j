@@ -10,6 +10,7 @@ import com.digibis.europeana4j.EuropeanaConnection;
 import com.digibis.europeana4j.EuropeanaItem;
 import com.digibis.europeana4j.EuropeanaQuery;
 import com.digibis.europeana4j.EuropeanaResults;
+import com.digibis.europeana4j.adv.EuropeanaComplexQuery;
 
 /**
  * @author Administrador
@@ -26,7 +27,7 @@ public class Europeana4jMain {
             // busq.setWholeSubQuery
             // ("Interior of the mausoleum of Itimad-al-Daula, Agra 1800");
             europeanaQuery.setCreator("picasso");
-            europeanaQuery.setType(EuropeanaQuery.TYPE.IMAGE);
+            europeanaQuery.setType(EuropeanaComplexQuery.TYPE.IMAGE);
             europeanaQuery.setNotProvider("Hispana");
             EuropeanaConnection europeanaConnection = new EuropeanaConnection(apiKey);
             EuropeanaResults res = europeanaConnection.search(europeanaQuery, 1);

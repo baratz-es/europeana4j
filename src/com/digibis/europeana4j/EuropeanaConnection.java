@@ -4,6 +4,7 @@
  */
 package com.digibis.europeana4j;
 
+import com.digibis.europeana4j.adv.EuropeanaComplexQuery;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.StringReader;
@@ -57,15 +58,15 @@ public class EuropeanaConnection {
 
         return res;
     }
-    
+
     /**
      * Execute a query to Europeana returning a limited set of results
-     * 
+     *
      * @param search
      * @param limit
      * @param offset
      * @return
-     * @throws IOException 
+     * @throws IOException
      */
     public EuropeanaResults search(EuropeanaQueryInterface search, long limit, long offset) throws IOException {
         String json = this.searchJsonPage(search, limit, offset);
@@ -76,16 +77,16 @@ public class EuropeanaConnection {
 
         return res;
     }
-    
+
     /**
      * Execute a query to Europeana returning a limited set of results
-     * 
+     *
      * @param search
      * @return The results as a EuropeanaResults object
-     * @throws IOException 
+     * @throws IOException
      */
-   public EuropeanaResults search(EuropeanaQueryInterface search) throws IOException {
-       EuropeanaResults results = search(search, EuropeanaQuery.DEFAULT_OFFSET);
+    public EuropeanaResults search(EuropeanaQueryInterface search) throws IOException {
+        EuropeanaResults results = search(search, EuropeanaComplexQuery.DEFAULT_OFFSET);
         return results;
     }
 
@@ -93,7 +94,7 @@ public class EuropeanaConnection {
      * Execute a query to Europeana and return one results page as JSON
      *
      * @param search
-     * @param limit 
+     * @param limit
      * @param offset
      * @return The results as a JSON string
      * @throws IOException
@@ -154,23 +155,46 @@ public class EuropeanaConnection {
      *
      * @param item An Europeana item, as returned by a search
      * @return returns the XML content as String
-     * @throws IOException 
+     * @throws IOException
      */
     public String getSRWRecordAsString(EuropeanaItem item) throws IOException {
+//        String res = null;
+//
+//        if (item != null) {
+//            String url = item.getSRWURL();
+//            if (url != null) {
+//                // If URL contains querystring then the apikey is added like a
+//                // new parameter
+//                if (url.indexOf('?') != -1) {
+//                    url += "&wskey=" + this.getApiKey();
+//                } // Otherwise, the apikey is the complete querystring
+//                else {
+//                    url += "?wskey=" + this.getApiKey();
+//                }
+//
+//                // Call the url
+//                log.log(Level.FINE, "Call to Europeana API: {0}", url);
+//                res = http.getURLContent(url);
+//            }
+//        }
+//
+//        return res;
+        return getSRWRecordAsString(item.getGuid());
+    }
+
+    /**
+     * Gets additional information about an item
+     *
+     * @param europeanaGuid
+     * @return
+     * @throws IOException
+     */
+    public String getSRWRecordAsString(String europeanaGuid) throws IOException {
         String res = null;
 
-        if (item != null) {
-            String url = item.getSRWURL();
+        if (europeanaGuid != null) {
+            String url = getSRWRecordQueryUrl(europeanaGuid);
             if (url != null) {
-                // If URL contains querystring then the apikey is added like a
-                // new parameter
-                if (url.indexOf('?') != -1) {
-                    url += "&wskey=" + this.getApiKey();
-                } // Otherwise, the apikey is the complete querystring
-                else {
-                    url += "?wskey=" + this.getApiKey();
-                }
-
                 // Call the url
                 log.log(Level.FINE, "Call to Europeana API: {0}", url);
                 res = http.getURLContent(url);
@@ -178,6 +202,26 @@ public class EuropeanaConnection {
         }
 
         return res;
+    }
+
+    public String getSRWRecordQueryUrl(String europeanaGuid) {
+        String url = EuropeanaItem.getSRWURL(europeanaGuid);
+        if (url != null) {
+            // If URL contains querystring then the apikey is added like a
+            // new parameter
+            if (url.indexOf('?') != -1) {
+                url += "&wskey=" + this.getApiKey();
+            } // Otherwise, the apikey is the complete querystring
+            else {
+                url += "?wskey=" + this.getApiKey();
+            }
+        }
+        return url;
+    }
+
+    public String getSRWRecordQueryUrl(EuropeanaItem item) {
+        String url = getSRWRecordQueryUrl(item.getGuid());
+        return url;
     }
 
     private String getJSONResult(String url) throws IOException {
@@ -188,8 +232,8 @@ public class EuropeanaConnection {
 
     /**
      * Returns the Europeana API URI for JSON calls
-     * 
-     * @return 
+     *
+     * @return
      */
     public String getEuropeanaUri() {
         return europeanaUri;
@@ -198,8 +242,8 @@ public class EuropeanaConnection {
     /**
      * Modifies the Europeana API URI for JSON calls. The default value points
      * to the "http://api.europeana.eu/api/opensearch.json"
-     * 
-     * @param europeanaUri 
+     *
+     * @param europeanaUri
      */
     public void setEuropeanaUri(String europeanaUri) {
         this.europeanaUri = europeanaUri;
@@ -217,5 +261,11 @@ public class EuropeanaConnection {
      */
     public void setApiKey(String apiKey) {
         this.apiKey = apiKey;
+    }
+
+    public String getRecordGuid(String id) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("http://www.europeana.eu/portal/record").append(id).append(".html?utm_source=api&utm_medium=api&utm_campaign=").append(apiKey);
+        return sb.toString();
     }
 }
