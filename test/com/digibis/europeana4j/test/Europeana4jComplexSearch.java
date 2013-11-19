@@ -46,7 +46,7 @@ public class Europeana4jComplexSearch {
             EuropeanaConnection europeanaConnection = new EuropeanaConnection(apiKey);
             System.out.println("Query: " + europeanaQuery.getSearchTerms());
             System.out.println("Query url: " + europeanaQuery.getQueryUrl(europeanaConnection));
-            EuropeanaResults res = europeanaConnection.search(europeanaQuery, 20, 0);
+            EuropeanaResults res = europeanaConnection.search(europeanaQuery, 1000, 1);
             System.out.println("Results: " + res.getItemCount() + " / " + res.getTotalResults());
             if (res.getItemCount() > 0) {
                 List<EuropeanaItem> items = res.getAllItems();
