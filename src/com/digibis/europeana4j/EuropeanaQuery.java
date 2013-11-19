@@ -5,7 +5,6 @@
 package com.digibis.europeana4j;
 
 import com.digibis.europeana4j.adv.EuropeanaComplexQuery;
-import com.digibis.europeana4j.adv.EuropeanaSearchTerm;
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 
@@ -212,7 +211,6 @@ public class EuropeanaQuery implements EuropeanaQueryInterface {
         this.addSearchField(buf, "title", this.title);
         this.addSearchField(buf, "date", this.date);
         this.addSearchField(buf, "subject", this.subject);
-        this.addSearchField(buf, "TYPE", this.type);
         this.addSearchField(buf, "DATA_PROVIDER", this.dataProvider, false, true);
         this.addSearchField(buf, "PROVIDER", this.provider, false, true);
         this.addSearchField(buf, "DATA_PROVIDER", this.notDataProvider, true, true);
@@ -232,13 +230,20 @@ public class EuropeanaQuery implements EuropeanaQueryInterface {
     }
     
     public String getQueryUrl(EuropeanaConnection connection, long limit, long offset) throws UnsupportedEncodingException {
-        String searchTerms = getSearchTerms();
-        connection.setEuropeanaUri("http://api.europeana.eu/api/opensearch.json");
+        String seachTerms = getSearchTerms ();
         StringBuilder url = new StringBuilder();
-        url.append(connection.getEuropeanaUri()).append("?searchTerms=").append(URLEncoder.encode(searchTerms, "UTF-8"));
+        url.append(connection.getEuropeanaUri()).append("?query=").append(URLEncoder.encode(seachTerms, "UTF-8"));
         url.append("&rows=").append(limit);
-        url.append("&startPage=").append(offset);
+        //given the fact that normal programmers use 0 as default offset, we make a check
+        if (offset<=0) {
+            offset = 1;
+        }
+        if (this.type!=null) {
+            url.append("&qf=TYPE:").append(this.type);
+        }
+        url.append("&start=").append(offset);
         url.append("&wskey=").append(connection.getApiKey());
+        //System.err.println(url);
         return url.toString();
     }
 

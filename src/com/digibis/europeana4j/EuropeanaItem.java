@@ -24,7 +24,7 @@ import com.google.gson.stream.JsonWriter;
  */
 public class EuropeanaItem {
 
-    private String title;
+    private List<String> title;
     private String link;
     private String guid;
     private String description;
@@ -33,10 +33,10 @@ public class EuropeanaItem {
     private List<String> isPartOf;
     // europeana:
     private String type;
-    private String year;
-    private String language;
-    private String provider;
-    private String dataProvider;
+    private List<String> year;
+    private List<String> language;
+    private List<String> provider;
+    private List<String> dataProvider;
     private List<String> rights;
     // enrichment:
     private List<String> period_begin;
@@ -51,7 +51,7 @@ public class EuropeanaItem {
     private List<String> concept_label;
     
     private List<String> europeanaCollectionName;
-    private String dcCreator;
+    private List<String> dcCreator;
     
     private String id;
     private Integer index;
@@ -342,11 +342,11 @@ public class EuropeanaItem {
     /*
      ********* DIRECT PROPERTY GETTERS / SETTERS **********
      */
-    public String getTitle() {
+    public List<String> getTitle() {
         return title;
     }
 
-    public void setTitle(String title) {
+    public void setTitle(List<String> title) {
         this.title = title;
     }
 
@@ -382,19 +382,19 @@ public class EuropeanaItem {
         this.guid = guid;
     }
 
-    public String getYear() {
+    public List<String> getYear() {
         return year;
     }
 
-    public void setYear(String year) {
+    public void setYear(List<String> year) {
         this.year = year;
     }
 
-    public String getLanguage() {
+    public List<String> getLanguage() {
         return language;
     }
 
-    public void setLanguage(String language) {
+    public void setLanguage(List<String> language) {
         this.language = language;
     }
 
@@ -406,19 +406,19 @@ public class EuropeanaItem {
         this.type = type;
     }
 
-    public String getProvider() {
+    public List<String> getProvider() {
         return provider;
     }
 
-    public void setProvider(String provider) {
+    public void setProvider(List<String> provider) {
         this.provider = provider;
     }
 
-    public String getDataProvider() {
+    public List<String> getDataProvider() {
         return dataProvider;
     }
 
-    public void setDataProvider(String dataProvider) {
+    public void setDataProvider(List<String> dataProvider) {
         this.dataProvider = dataProvider;
     }
 
@@ -577,14 +577,14 @@ public class EuropeanaItem {
     /**
      * @return the dcCreator
      */
-    public String getDcCreator() {
+    public List<String> getDcCreator() {
         return dcCreator;
     }
 
     /**
      * @param dcCreator the dcCreator to set
      */
-    public void setDcCreator(String dcCreator) {
+    public void setDcCreator(List<String> dcCreator) {
         this.dcCreator = dcCreator;
     }
 }

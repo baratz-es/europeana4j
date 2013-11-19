@@ -17,7 +17,7 @@ import java.util.logging.Level;
  * The EuropeanaConnection class is the main access point to the Europeana API,
  * allowing to make querys and obtain the results in different formats.
  *
- * @author Andrï¿½s Viedma Pelï¿½ez
+ * @author Andrés Viedma Peláez
  */
 public class EuropeanaConnection {
 
@@ -70,11 +70,14 @@ public class EuropeanaConnection {
      */
     public EuropeanaResults search(EuropeanaQueryInterface search, long limit, long offset) throws IOException {
         String json = this.searchJsonPage(search, limit, offset);
-
-        // Load results object from JSON
         Gson gson = new Gson();
         EuropeanaResults res = gson.fromJson(json, EuropeanaResults.class);
-
+        while ((res.getItemCount() < limit) && (res.getItemCount() < res.getTotalResults())) {
+            offset = res.getItemCount ();
+            json = this.searchJsonPage(search, limit, offset);
+            EuropeanaResults res2 = gson.fromJson(json, EuropeanaResults.class);;
+            res.acumulate (res2);
+        }
         return res;
     }
 
@@ -101,10 +104,10 @@ public class EuropeanaConnection {
      */
     public String searchJsonPage(EuropeanaQueryInterface search, long limit, long offset) throws IOException {
         String cadenaBusq = search.getSearchTerms();
-//		String url = this.europeanaUri + "?searchTerms="
-//				+ URLEncoder.encode(cadenaBusq, "UTF-8");
-//		url += "&startPage=" + startPage;
-//		url += "&wskey=" + this.getApiKey();
+//      String url = this.europeanaUri + "?searchTerms="
+//              + URLEncoder.encode(cadenaBusq, "UTF-8");
+//      url += "&startPage=" + startPage;
+//      url += "&wskey=" + this.getApiKey();
         String url = search.getQueryUrl(this, limit, offset);
         // Execute Europeana API request
         String jSON = this.getJSONResult(url);
