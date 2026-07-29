@@ -17,7 +17,7 @@ import java.util.logging.Level;
  * The EuropeanaConnection class is the main access point to the Europeana API,
  * allowing to make querys and obtain the results in different formats.
  *
- * @author AndrÈs Viedma Pel·ez
+ * @author Andr√©s Viedma Pel√°ez
  */
 public class EuropeanaConnection {
 
