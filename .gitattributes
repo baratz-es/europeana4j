@@ -1,0 +1,34 @@
+# Ficheros que deben de ser siempre fin de linea linux
+*.sh text eol=lf
+ 
+# Config para usar el filtro y/o forzar encodings
+*.java filter=dosify diff=java encoding=UTF-8
+*.groovy filter=dosify encoding=UTF-8
+*.js filter=dosify
+*.ftl filter=dosify
+*.vm filter=dosify
+*.css filter=dosify diff=css
+*.scss filter=dosify
+*.less filter=dosify
+*.xml filter=dosify diff=xml
+*.xsl filter=dosify
+*.xsd filter=dosify
+*.dtd filter=dosify
+*.properties filter=dosify
+*.html filter=dosify diff=html
+*.htm filter=dosify diff=html
+*.md filter=dosify
+*.cmd filter=dosify
+ 
+# Ensure those won't be messed up with
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.gif binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.eot binary
+*.woff2 binary
+*.pdf binary
+*.ico binary
