@@ -9,8 +9,6 @@ https://github.com/europeana/europeana-client
 
 ---
 
-http://www.europeana-libraries.eu/image/image_gallery?uuid=fc8d4805-ed5f-4d1a-8063-0e2931552bcc&groupId=10128&t=1244021226606&nonsense=x.png
-
 # About europeana4j
 
 europeana4j is a Java library wich allows applications to search and retrieve 
@@ -35,7 +33,7 @@ Terms of use: http://www.europeana-libraries.eu/web/api/terms-of-use
 
 The main class to access the API is EuropeanaConnection. This sample code retrieves the results of a query as JavaBeans.
 
-```
+```java
 EuropeanaQuery query = new EuropeanaQuery ("picasso"); 
 query.setType ("IMAGE"); 
 EuropeanaConnection europeana = new EuropeanaConnection (apiKey); 
