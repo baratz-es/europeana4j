@@ -1,15 +1,15 @@
 package com.digibis.europeana4j.test;
 
+import java.util.List;
+
 import com.digibis.europeana4j.EuropeanaConnection;
 import com.digibis.europeana4j.EuropeanaItem;
-import com.digibis.europeana4j.EuropeanaQuery;
 import com.digibis.europeana4j.EuropeanaResults;
 import com.digibis.europeana4j.adv.EuropeanaComplexQuery;
 import com.digibis.europeana4j.adv.EuropeanaFields;
 import com.digibis.europeana4j.adv.EuropeanaOperand;
 import com.digibis.europeana4j.adv.EuropeanaOperators;
 import com.digibis.europeana4j.adv.EuropeanaSearchTerm;
-import java.util.List;
 
 /**
  *
